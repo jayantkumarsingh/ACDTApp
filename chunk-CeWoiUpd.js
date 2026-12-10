@@ -1,1 +1,0 @@
-import{fr as f}from"./main-ZH2OCFUR.js";var n=()=>{if(f!==void 0)return f.Capacitor};export{n as t};
