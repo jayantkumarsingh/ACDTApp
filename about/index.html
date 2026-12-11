@@ -34,8 +34,17 @@
       <p>Orbital elements come from <a href="https://celestrak.org/">CelesTrak</a>. The simulator uses Leaflet and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> tiles.</p>
       <section aria-labelledby="feedback-heading">
         <h2 id="feedback-heading">Feedback</h2>
-        <p>Have feedback, ideas, or questions about ACDT? I’d love to hear from you.</p>
-        <a class="button" href="mailto:feedback@acdt.app?subject=ACDT%20feedback">Send feedback</a>
+        <p>Have feedback, ideas, or questions about ACDT? I’d love to hear from you. Use the form or email <a href="mailto:feedback@acdt.app?subject=ACDT%20feedback">feedback@acdt.app</a>.</p>
+        <form class="feedback-form" action="https://formsubmit.co/feedback@acdt.app" method="post" aria-labelledby="feedback-heading" aria-describedby="feedback-note">
+          <input type="hidden" name="_subject" value="Feedback from the ACDT website">
+          <div class="feedback-fields">
+            <label>Name <span>(optional)</span><input name="name" autocomplete="name" maxlength="100"></label>
+            <label>Email <span>(optional)</span><input type="email" name="email" autocomplete="email" maxlength="254"></label>
+          </div>
+          <label>Feedback <textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+          <p id="feedback-note">Include your email if you’d like a reply. Submissions are processed by <a href="https://formsubmit.co/">FormSubmit</a>.</p>
+          <button type="submit" class="button">Submit feedback</button>
+        </form>
       </section></article></main>
   <footer>
     <a class="brand brand-logo" href="/"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
