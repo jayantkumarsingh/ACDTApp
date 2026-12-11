@@ -1,0 +1,1 @@
+import{gr as f}from"./main-K2GVEYX5.js";var n=()=>{if(f!==void 0)return f.Capacitor};export{n as t};

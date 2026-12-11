@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://acdt.app/</loc>
-  </url>
+  <url><loc>https://acdt.app/</loc></url>
+  <url><loc>https://acdt.app/simulator/</loc></url>
+  <url><loc>https://acdt.app/features/</loc></url>
+  <url><loc>https://acdt.app/docs/</loc></url>
+  <url><loc>https://acdt.app/about/</loc></url>
 </urlset>
