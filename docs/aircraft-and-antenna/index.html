@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aircraft and antenna setup | ACDT Docs</title>
+  <meta name="description" content="Set aircraft attitude, place an antenna, and adjust its pointing in the 3D preview.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/aircraft-and-antenna/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/aircraft-and-antenna/">
+  <meta property="og:title" content="Aircraft and antenna setup | ACDT Docs">
+  <meta property="og:description" content="Set aircraft attitude, place an antenna, and adjust its pointing in the 3D preview.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aircraft and antenna setup | ACDT Docs">
+  <meta name="twitter:description" content="Set aircraft attitude, place an antenna, and adjust its pointing in the 3D preview.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" href="/assets/icon/favicon.png">
+  <link rel="stylesheet" href="/site.css?v=3e87b7bbc429">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/" aria-current="page">Aircraft and antenna setup</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
+    <h1>Aircraft and antenna setup</h1>
+    <p class="lede">Set aircraft attitude, place an antenna, and adjust its pointing in the 3D preview.</p>
+      <h2>Set the aircraft position and attitude</h2>
+      <p>Enable <strong>Aircraft simulation</strong> in <strong>Simulation settings</strong>. Expand <strong>Aircraft position and attitude</strong> to set altitude in feet, true heading, pitch, and bank. Loading a KML flight supplies position and attitude along the replay instead.</p>
+      <h2>Place the antenna</h2>
+      <p>Under <strong>Antenna parameters</strong>, open <strong>Aircraft and Antenna Setup</strong> and choose an airframe and named mount. To choose a custom location, select <strong>Place on aircraft</strong>, click or tap the aircraft surface, then choose <strong>Use this position</strong>. Custom placement excludes the vertical stabilizer and surfaces less than 15° from vertical.</p>
+      <h2>Adjust pointing</h2>
+      <p>Set antenna azimuth, elevation, and roll in the setup dialog. The antenna’s +Z axis is its pointing direction. The orange line connects the mount to the gain plot, which is offset for display.</p>
+      <p>Airframe blockage is modeled along the line of sight from the selected mount. Preset mounts use simplified airframe volumes, and custom mounts use the preview mesh.</p></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>

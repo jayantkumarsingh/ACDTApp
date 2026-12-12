@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antenna gain and link margin | ACDT Docs</title>
+  <meta name="description" content="Use estimated gain or a measured CSV pattern to evaluate received power and link margin.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/antenna-gain/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/antenna-gain/">
+  <meta property="og:title" content="Antenna gain and link margin | ACDT Docs">
+  <meta property="og:description" content="Use estimated gain or a measured CSV pattern to evaluate received power and link margin.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Antenna gain and link margin | ACDT Docs">
+  <meta name="twitter:description" content="Use estimated gain or a measured CSV pattern to evaluate received power and link margin.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" href="/assets/icon/favicon.png">
+  <link rel="stylesheet" href="/site.css?v=3e87b7bbc429">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/antenna-gain/" aria-current="page">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
+    <h1>Antenna gain and link margin</h1>
+    <p class="lede">Use estimated gain or a measured CSV pattern to evaluate received power and link margin.</p>
+      <h2>Estimated and imported gain</h2>
+      <p><strong>Estimated gain</strong> uses peak gain and half-power beamwidth. To use measured directional gain, open <strong>Aircraft and Antenna Setup</strong> and select <strong>Import CSV</strong>.</p>
+      <pre><code>frequency_mhz,theta_deg,phi_deg,gain_dbi</code></pre>
+      <p>Use one frequency per file and absolute gain in dBi. Theta is measured from the antenna’s +Z axis, and phi runs from +X toward +Y. The frequency must be within the selected network’s downlink band.</p>
+      <table>
+        <thead><tr><th scope="col">Network</th><th scope="col">CSV frequency</th></tr></thead>
+        <tbody><tr><td>Iridium NEXT</td><td>1616–1626.5 MHz</td></tr><tr><td>Inmarsat L-band</td><td>1525–1559 MHz</td></tr></tbody>
+      </table>
+      <p>The evaluator interpolates between nearby gain samples and skips gaps in the measured grid. <strong>No pattern coverage</strong> means the available directions lack nearby measurements.</p>
+      <h2>Evaluate the downlink</h2>
+      <p>Set satellite EIRP, cable loss, and receiver sensitivity, then select <strong>Evaluate antenna</strong>. The simulator finds the strongest unblocked link above the minimum elevation. Received power is satellite EIRP plus receive antenna gain, minus free-space path loss and cable loss.</p>
+      <p><strong>Link margin</strong> is received power minus receiver sensitivity. A margin of 0 dB or higher meets the configured threshold.</p></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>

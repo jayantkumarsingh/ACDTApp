@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare routes | ACDT Docs</title>
+  <meta name="description" content="Find the preset antenna mount with the highest average coverage, or check your custom location across several flights.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/compare-routes/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/compare-routes/">
+  <meta property="og:title" content="Compare routes | ACDT Docs">
+  <meta property="og:description" content="Find the preset antenna mount with the highest average coverage, or check your custom location across several flights.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare routes | ACDT Docs">
+  <meta name="twitter:description" content="Find the preset antenna mount with the highest average coverage, or check your custom location across several flights.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" href="/assets/icon/favicon.png">
+  <link rel="stylesheet" href="/site.css?v=3e87b7bbc429">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/" aria-current="page">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
+    <h1>Compare routes</h1>
+    <p class="lede">Find the preset antenna mount with the highest average coverage, or check your custom location across several flights.</p>
+      <h2>Run a comparison</h2>
+      <ol>
+        <li>Open <strong>Aircraft and Antenna Setup</strong> and select <strong>Compare routes</strong>.</li>
+        <li>Select 2 to 20 timestamped KML files together. Each file represents one route.</li>
+        <li>Select <strong>Compare preset mounts</strong>. If you have saved a custom position, select <strong>Check coverage</strong> to evaluate that spot.</li>
+      </ol>
+      <h2>How coverage is calculated</h2>
+      <p>The simulator divides each route into equal intervals. The interval count is the flight duration divided by 30 seconds, rounded up and capped at 1,200. The simulator checks the midpoint of each interval.</p>
+      <table>
+        <thead><tr><th scope="col">Flight duration</th><th scope="col">Sample points</th><th scope="col">Spacing</th></tr></thead>
+        <tbody><tr><td>30 minutes</td><td>60</td><td>30 seconds</td></tr>
+        <tr><td>2 hours</td><td>240</td><td>30 seconds</td></tr>
+        <tr><td>12 hours</td><td>1,200</td><td>36 seconds</td></tr></tbody>
+      </table>
+      <p>A sample is covered when at least one satellite meets the minimum elevation and has a clear path to the mount. By default its link margin must also be at least 0 dB. Use <strong>Comparison settings</strong> to compare clear line of sight alone.</p>
+      <h2>Read the recommendation</h2>
+      <p>Each route’s score is the share of samples with coverage. The overall result averages those route percentages equally. If two mounts have the same average, the better worst-route score ranks higher. Open <strong>See route-by-route coverage</strong> for the individual results.</p></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>

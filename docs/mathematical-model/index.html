@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematical model | ACDT Docs</title>
+  <meta name="description" content="Follow the calculation from orbital elements to visibility, airframe blockage, and received power.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/mathematical-model/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/mathematical-model/">
+  <meta property="og:title" content="Mathematical model | ACDT Docs">
+  <meta property="og:description" content="Follow the calculation from orbital elements to visibility, airframe blockage, and received power.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mathematical model | ACDT Docs">
+  <meta name="twitter:description" content="Follow the calculation from orbital elements to visibility, airframe blockage, and received power.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" href="/assets/icon/favicon.png">
+  <link rel="stylesheet" href="/site.css?v=3e87b7bbc429">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/" aria-current="page">Mathematical model</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Reference</p>
+    <h1>Mathematical model</h1>
+    <p class="lede">Follow the calculation from orbital elements to visibility, airframe blockage, and received power.</p>
+      <h2>Orbit propagation and Earth rotation</h2>
+      <p>The CelesTrak GP record supplies mean orbital elements and an epoch. SGP4 propagates those elements to the requested time and returns a position in the true equator, mean equinox (TEME) frame. Greenwich mean sidereal time rotates that position about the polar axis into Earth-fixed coordinates.</p>
+      <h2>Observer coordinates</h2>
+      <p>The model subtracts the observer’s Earth-fixed position from the satellite position, then projects that vector onto the observer’s local east, north, and up axes. Its length is the slant range. Azimuth comes from the east and north components and is measured clockwise from true north. Elevation is the arcsine of the up component divided by slant range.</p>
+      <h2>Aircraft axes and blockage</h2>
+      <p>Aircraft axes point forward, right, and down. Heading, pitch, and bank rotate the line of sight into those axes. For preset mounts, ACDT solves a ray–ellipsoid intersection for each modeled body, including the fuselage, wings, and tail. A custom mount uses a ray from the selected point on the 3D mesh.</p>
+      <h2>Footprints and free-space path loss</h2>
+      <p>The footprint is a surface arc on a spherical Earth with a radius of 6,371 km. The chosen minimum elevation defines the boundary of the footprint.</p>
+      <pre><code>Free-space path loss (dB) = 32.44 + 20 log₁₀(frequency in MHz) + 20 log₁₀(range in km)
+Received power (dBm) = EIRP + receive gain − free-space path loss − cable loss
+Link margin (dB) = received power − receiver sensitivity</code></pre>
+      <p>With estimated gain, the link calculation uses a representative frequency for the selected network. With measured gain, it uses the CSV frequency.</p>
+      <h2>Forecast and sky view</h2>
+      <p>The full forecast samples 13 times from now through +60 minutes at five-minute intervals. Each count includes satellites at or above the minimum elevation whose paths clear the airframe where applicable. The sky view places zenith at its center and maps elevation linearly out to the horizon at its edge.</p></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>

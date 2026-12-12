@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satellites and visibility | ACDT Docs</title>
+  <meta name="description" content="Choose a satellite network and read the map, sky view, and visibility forecast.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/satellite-visibility/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/satellite-visibility/">
+  <meta property="og:title" content="Satellites and visibility | ACDT Docs">
+  <meta property="og:description" content="Choose a satellite network and read the map, sky view, and visibility forecast.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Satellites and visibility | ACDT Docs">
+  <meta name="twitter:description" content="Choose a satellite network and read the map, sky view, and visibility forecast.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" href="/assets/icon/favicon.png">
+  <link rel="stylesheet" href="/site.css?v=3e87b7bbc429">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/" aria-current="page">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
+    <h1>Satellites and visibility</h1>
+    <p class="lede">Choose a satellite network and read the map, sky view, and visibility forecast.</p>
+      <h2>Satellite networks</h2>
+      <p>ACDT tracks satellites in the selected network using CelesTrak General Perturbations (GP) orbital elements. The L-band selection includes Inmarsat-4 F1 through F3, Alphasat, and Inmarsat-6 F1. Visibility estimates describe modeled geometry. Service availability also depends on beam coverage and terminal compatibility.</p>
+      <h2>Map and sky view</h2>
+      <p>Select a satellite to see its footprint and orbit details. <strong>Show all footprints</strong> overlays the footprints for the loaded network. Each footprint is drawn for a surface observer at the selected minimum elevation.</p>
+      <p>After you set an observer, the sky view shows satellite direction. Its center is overhead and its edge is the horizon. In aircraft mode, use the satellite details to see whether the airframe blocks the path.</p>
+      <h2>Visibility forecast</h2>
+      <p>The forecast shows eligible satellites at five-minute intervals for up to 60 minutes. The mount table gives the minimum and average clear-satellite count over those forecast samples. During KML replay, the forecast follows the recorded track through the time remaining.</p></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>

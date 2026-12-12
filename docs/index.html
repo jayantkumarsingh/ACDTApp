@@ -3,33 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Technical documentation | ACDT</title>
-  <meta name="description" content="Learn how to load satellites, set aircraft attitude, import antenna data, and interpret downlink margin in ACDT.">
+  <title>Getting started | ACDT Docs</title>
+  <meta name="description" content="Run your first satellite visibility simulation in ACDT.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://acdt.app/docs/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACDT">
   <meta property="og:url" content="https://acdt.app/docs/">
-  <meta property="og:title" content="Technical documentation | ACDT">
-  <meta property="og:description" content="Learn how to load satellites, set aircraft attitude, import antenna data, and interpret downlink margin in ACDT.">
+  <meta property="og:title" content="Getting started | ACDT Docs">
+  <meta property="og:description" content="Run your first satellite visibility simulation in ACDT.">
   <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Technical documentation | ACDT">
-  <meta name="twitter:description" content="Learn how to load satellites, set aircraft attitude, import antenna data, and interpret downlink margin in ACDT.">
+  <meta name="twitter:title" content="Getting started | ACDT Docs">
+  <meta name="twitter:description" content="Run your first satellite visibility simulation in ACDT.">
   <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" href="/assets/icon/favicon.png">
-  <link rel="stylesheet" href="/site.css?v=656bc925c6dd">
+  <link rel="stylesheet" href="/site.css?v=3e87b7bbc429">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#docs-content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
@@ -40,25 +40,31 @@
         <a href="/about/">About</a></nav>
     </div>
   </header>
-  <main id="main"><article class="reading"><h1>Technical documentation</h1>
-    <p class="lede">Learn how to load satellites, set aircraft attitude, import antenna data, and interpret downlink margin in ACDT.</p>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/" aria-current="page">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
+    <h1>Getting started</h1>
+    <p class="lede">Run your first satellite visibility simulation in ACDT.</p>
       <h2>Run a simulation</h2>
       <ol>
-        <li>Open the simulator, select a satellite network in Settings, and choose <strong>Load satellites</strong>.</li>
-        <li>Pick a point on the map or load a KML flight path. Set your minimum elevation and review the visible satellites.</li>
-        <li>Open <strong>Aircraft and Antenna Setup</strong> to choose the aircraft and mount and adjust antenna pointing.</li>
-        <li>Set the antenna and downlink parameters. Select a satellite to review visibility, blockage, and link margin.</li>
+        <li>Open the homepage and select <strong>Launch Simulator</strong>.</li>
+        <li>In <strong>Settings</strong>, select a satellite network and choose <strong>Load satellites</strong>.</li>
+        <li>Use <strong>Pick on map</strong> or <strong>Use my location</strong> to set the observer position. For a recorded route, choose <strong>Load KML</strong>.</li>
+        <li>Set the <strong>Minimum elevation</strong> and open <strong>Overview</strong> to review the sky view and forecast.</li>
+        <li>For an aircraft installation, enable <strong>Aircraft simulation</strong> and open <strong>Aircraft and Antenna Setup</strong> under <strong>Antenna parameters</strong>.</li>
       </ol>
-      <h2>Antenna gain CSV</h2>
-      <pre><code>frequency_mhz,theta_deg,phi_deg,gain_dbi</code></pre>
-      <p>Use one frequency and absolute gain in dBi. Theta is measured from +Z. Phi runs from +X toward +Y. If you only have peak gain and half-power beamwidth, enter them in the antenna settings.</p>
-      <h2>Interpret the results</h2>
-      <p>Downlink margin is the estimated received power minus receiver sensitivity. Antenna gain depends on the satellite direction in the antenna frame. A coral satellite marker indicates modeled blockage. Select it to see the reason.</p>
-      <h2>Propagation and link model</h2>
-      <p>ACDT propagates CelesTrak general perturbations (GP) orbital elements using SGP4. It converts the satellite position into the observer’s local frame to calculate azimuth, elevation, and slant range. Heading, pitch, and bank rotate that same line of sight into the aircraft frame for airframe blockage and antenna gain.</p>
-      <p>For the downlink, the simulator adds receive antenna gain to satellite EIRP and subtracts free-space path loss and cable loss. The margin is the difference between that received power and the configured receiver sensitivity.</p>
       <h2>Browser requirements</h2>
-      <p>The interactive simulator uses JavaScript. The 3D antenna preview requires WebGL 2. An internet connection is needed for online map tiles and orbital data.</p></article></main>
+      <p>Enable JavaScript. The 3D preview requires WebGL 2. Online map tiles and orbital data require an internet connection.</p></article>
+  </div></main>
   <footer>
     <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
     <a href="/#launch-simulator">Simulator on the homepage</a>
