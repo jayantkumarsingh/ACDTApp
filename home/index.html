@@ -8,7 +8,7 @@
   <base href="/">
   <meta name="description" content="Simulate aircraft satellite connectivity, coverage, antenna radiation patterns, aircraft attitude and satellite visibility in an interactive 3D environment.">
   <link rel="canonical" href="https://acdt.app/simulator/">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, follow">
 
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -76,6 +76,24 @@
     </main>
   </app-root>
   <script src="cordova.js"></script>
-<script src="polyfills-7PSQTDHU.js" type="module"></script><script src="main-VFRSH6UH.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script></body>
+<script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script><script type="module">
+    const launchKey = "acdt:launch:/";
+    let launched = false;
+    try {
+      launched = sessionStorage.getItem(launchKey) === '1';
+      sessionStorage.removeItem(launchKey);
+    } catch {
+      // The landing page is the fallback when browser storage is unavailable.
+    }
+    if (launched) {
+      for (const source of ["polyfills-7PSQTDHU.js","main-VFRSH6UH.js"]) {
+        await import(new URL(source, document.baseURI).href);
+      }
+    } else {
+      location.replace("/");
+    }
+  </script>
+  <noscript><p><a href="/">Return to the ACDT homepage</a></p></noscript>
+</body>
 
 </html>

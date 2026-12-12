@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Explore how satellite visibility, aircraft attitude, and antenna placement affect connectivity in flight.">
   <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://acdt.app/#simulator","name":"Aircraft Connectivity Digital Twin","alternateName":"ACDT","description":"Explore how satellite visibility, aircraft attitude, and antenna placement affect connectivity in flight.","url":"https://acdt.app/simulator/","image":"https://acdt.app/assets/acdt-social-preview.jpg","applicationCategory":"Engineering","browserRequirements":"JavaScript is required for the simulator. WebGL 2 is required for the 3D antenna preview."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://acdt.app/#simulator","name":"Aircraft Connectivity Digital Twin","alternateName":"ACDT","description":"Explore how satellite visibility, aircraft attitude, and antenna placement affect connectivity in flight.","url":"https://acdt.app/","image":"https://acdt.app/assets/acdt-social-preview.jpg","applicationCategory":"Engineering","browserRequirements":"JavaScript is required for the simulator. WebGL 2 is required for the 3D antenna preview."}</script>
   <meta name="theme-color" content="#111a26">
   <link rel="icon" href="/assets/icon/favicon.png">
   <link rel="stylesheet" href="/site.css?v=656bc925c6dd">
@@ -50,7 +50,7 @@
             alt="An aircraft above Earth with dashed signal paths to two satellites">
         </figure>
         <div class="actions">
-          <a class="button" href="/simulator/">Launch Simulator <span aria-hidden="true">↗</span></a>
+          <a class="button" id="launch-simulator" href="/simulator/" data-launch-simulator>Launch Simulator <span aria-hidden="true">↗</span></a>
           <a class="secondary" href="/docs/">Read the documentation <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -65,7 +65,15 @@
       </section></main>
   <footer>
     <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
-    <a href="/simulator/">Launch Simulator <span aria-hidden="true">↗</span></a>
+    <a href="/simulator/" data-launch-simulator>Launch Simulator <span aria-hidden="true">↗</span></a>
   </footer>
+  <script>
+    for (const link of document.querySelectorAll('[data-launch-simulator]')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        sessionStorage.setItem("acdt:launch:/", '1');
+      });
+    }
+  </script>
 </body>
 </html>
