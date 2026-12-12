@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data sources and references | ACDT Docs</title>
+  <meta name="description" content="Trace aircraft dimensions, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/data-sources/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/data-sources/">
+  <meta property="og:title" content="Data sources and references | ACDT Docs">
+  <meta property="og:description" content="Trace aircraft dimensions, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data sources and references | ACDT Docs">
+  <meta name="twitter:description" content="Trace aircraft dimensions, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
+  <link rel="stylesheet" href="/site.css?v=99a4292dab07">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/" aria-current="page">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Reference</p>
+    <h1>Data sources and references</h1>
+    <p class="lede">Trace aircraft dimensions, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.</p>
+      <h2>Aircraft dimensions</h2>
+      <p>Use these publications to check the overall length and wingspan of each fixed-wing preset. The generic airframe is an illustrative model. ACDT estimates cross-sections, component positions and antenna locations for all presets.</p>
+      <table aria-label="Fixed-wing dimensional references">
+        <thead><tr><th scope="col">Airframe</th><th scope="col">Dimensional reference</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bombardier Global 7500</th><td><a href="https://resources.globalair.com/specs/aircraftbrochures/4291_Global_7500_Brochure_Feb2021_ENG.pdf#page=30">Bombardier brochure, p. 30</a></td></tr>
+          <tr><th scope="row">Bombardier Challenger 350</th><td><a href="https://www.challengerjets.com/specs/challenger350factsheet.pdf#page=2">Bombardier fact sheet, p. 2</a></td></tr>
+          <tr><th scope="row">Airbus A350-900</th><td><a href="https://aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-07/AC_A350_20250715.pdf#page=48">Airbus aircraft characteristics, § 2-2-0</a></td></tr>
+          <tr><th scope="row">Boeing 757-200</th><td><a href="https://www.boeing.com/content/dam/boeing/v2/airports/acaps/757_Rev_H.pdf#page=20">Boeing airport planning, § 2.2.1</a></td></tr>
+          <tr><th scope="row">Boeing 777-300ER</th><td><a href="https://www.boeing.com/commercial/airports/3-view">Boeing three-view drawings</a></td></tr>
+          <tr><th scope="row">Dassault Falcon 8X</th><td><a href="https://www.dassaultfalcon.com/app/uploads/2023/02/Falcon-8X-backgrounder_-Sept-2020.pdf#page=8">Dassault dimensioned views, p. 8</a></td></tr>
+          <tr><th scope="row">Gulfstream G650ER</th><td><a href="https://assets.gulfstream.aero/downloads/22_464552_G650ER_Product_Sheet_PROD_DAM.pdf#page=2">Gulfstream product sheet, p. 2</a></td></tr>
+          <tr><th scope="row">Embraer Praetor 600</th><td><a href="https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf#page=19">Embraer drawings, p. 19</a></td></tr>
+        </tbody>
+      </table>
+      <h2>Bell 412 main rotor research</h2>
+      <p>These references support the experimental helicopter model on the <a href="https://github.com/jayantkumarsingh/ACDT/tree/helicopters">helicopters branch</a>.</p>
+      <p>The <a href="https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_IM_R106_Bell_212_412_Issue_05.pdf#page=40">EASA Bell 212/412 type certificate data sheet</a> documents the four-blade rotor, 14.02 m diameter and 324 RPM reference speed. The <a href="https://sar.tpad.police.go.th/downloads/dynamic/dynamic-38238139.pdf#page=118">Bell 412SP Pilot Training Manual, p. 118</a> lists an equivalent blade chord of 14 inches (355.6 mm).</p>
+      <p>At nominal speed, four blades pass a fixed point in the swept area 21.6 times per second. The experimental model estimates crossing duration using a constant chord, a rotor disc level with the cabin and an assumed 0.7 m blade root radius. The hub height and cabin geometry are approximate. A crossing alone cannot establish whether the signal drops out.</p>
+      <h2>Orbital elements and satellite selection</h2>
+      <p>ACDT reads <a href="https://celestrak.org/NORAD/documentation/gp-data-formats.php">CelesTrak General Perturbations (GP) data</a> in CSV format. The hosted simulator uses snapshots saved during deployment. The snapshot time tells you when the data was retrieved. Each record’s epoch tells you when its orbital elements apply.</p>
+      <ul>
+        <li><strong>Iridium NEXT</strong> uses the <a href="https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-NEXT&amp;FORMAT=CSV">Iridium NEXT group (CSV)</a>.</li>
+        <li><strong>Viasat / Inmarsat L-band</strong> combines the <a href="https://celestrak.org/NORAD/elements/gp.php?NAME=INMARSAT&amp;FORMAT=CSV">Inmarsat name query (CSV)</a> with <a href="https://celestrak.org/NORAD/elements/gp.php?CATNR=39215&amp;FORMAT=CSV">Alphasat (CSV)</a>. ACDT keeps Inmarsat-4 F1, F2 and F3 (28628, 28899, 33278), Alphasat (39215) and Inmarsat-6 F1 (50319).</li>
+      </ul>
+      <p><a href="https://github.com/shashwatak/satellite-js">satellite.js</a> propagates the elements with SGP4 and calculates observer look angles. For the underlying algorithm, see Vallado et al., <a href="https://celestrak.org/publications/AIAA/2006-6753/"><cite>Revisiting Spacetrack Report #3</cite></a>. The <a href="/docs/mathematical-model/">mathematical model</a> explains how ACDT turns those positions into visibility predictions.</p>
+      <h2>Radio and antenna inputs</h2>
+      <p><a href="https://www.itu.int/rec/R-REC-P.525/">ITU-R P.525</a> describes free-space attenuation. ACDT uses reference frequencies of 1,621.25 MHz for Iridium and 1,542 MHz for Inmarsat. These are modeling choices. An imported antenna pattern supplies its own frequency and directional gain.</p>
+      <p>Transmit EIRP, cable loss and receiver sensitivity come from the simulation settings. Check them against your equipment and service documentation before interpreting <a href="/docs/antenna-gain/">link margin</a>. Orbital elements alone cannot establish beam coverage or service availability.</p>
+      <h2>Maps and flight tracks</h2>
+      <ul>
+        <li>The overview map uses Natural Earth country boundaries at 1:110 million scale, converted to GeoJSON from <a href="https://github.com/topojson/world-atlas">world-atlas</a>. Street tiles come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li>
+        <li>Flight positions and timestamps come from the file you load. See the <a href="https://developers.google.com/kml/documentation/kmlreference">KML reference</a> for the track format and <a href="/docs/kml-replay/">KML replay</a> for the fields ACDT reads.</li>
+      </ul></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>
