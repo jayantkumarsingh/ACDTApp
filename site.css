@@ -1,4 +1,5 @@
 :root {
+  scrollbar-gutter: stable;
   color-scheme: dark;
   color: #edf4fb;
   background: #111a26;
