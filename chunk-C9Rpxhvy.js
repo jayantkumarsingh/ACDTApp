@@ -1,1 +1,0 @@
-import{hr as f}from"./main-VFRSH6UH.js";var n=()=>{if(f!==void 0)return f.Capacitor};export{n as t};
