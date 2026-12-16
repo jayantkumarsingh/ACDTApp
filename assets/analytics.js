@@ -1,5 +1,6 @@
 (() => {
   const { hostname, pathname } = window.location;
+  // jayant Limit analytics to published sites so local simulator sessions stay out of usage counts.
   if (hostname !== 'acdt.app' &&
       !(hostname === 'jayantkumarsingh.github.io' && pathname.startsWith('/ACDTAPP2/'))) return;
 

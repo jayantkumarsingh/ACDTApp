@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- jayant Nose up so the existing map and sky heading transforms apply. -->
+  <path fill-rule="evenodd" d="M16 1C10 1 9 15 14 18L15 27H11V29H15L16 32L17 29H21V27H17L18 18C23 15 22 1 16 1ZM13 8Q16 4 19 8L18 5Q16 2 14 5Z"/>
+  <path d="M4 4L5 2L28 18L27 20ZM4 18L5 20L28 4L27 2Z"/>
+</svg>
