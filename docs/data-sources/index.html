@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data sources and references | ACDT Docs</title>
-  <meta name="description" content="Trace aircraft dimensions, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
+  <meta name="description" content="Trace aircraft dimensions, helicopter rotor data, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://acdt.app/docs/data-sources/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACDT">
   <meta property="og:url" content="https://acdt.app/docs/data-sources/">
   <meta property="og:title" content="Data sources and references | ACDT Docs">
-  <meta property="og:description" content="Trace aircraft dimensions, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
+  <meta property="og:description" content="Trace aircraft dimensions, helicopter rotor data, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
   <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -19,13 +19,13 @@
   <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Data sources and references | ACDT Docs">
-  <meta name="twitter:description" content="Trace aircraft dimensions, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
+  <meta name="twitter:description" content="Trace aircraft dimensions, helicopter rotor data, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.">
   <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=d42e3461e3d4">
+  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -44,16 +44,19 @@
     <nav class="docs-topics" aria-label="Documentation topics">
       <div class="docs-topic-group">
         <p>Using the simulator</p>
-        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
       </div><div class="docs-topic-group">
         <p>Reference</p>
         <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/" aria-current="page">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Release history</p>
+        <ul><li><a href="/docs/change-log/">Change log</a></li></ul>
       </div>
     </nav>
     <article class="reading" id="docs-content" tabindex="-1">
     <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Reference</p>
     <h1>Data sources and references</h1>
-    <p class="lede">Trace aircraft dimensions, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.</p>
+    <p class="lede">Trace aircraft dimensions, helicopter rotor data, orbital elements and radio calculations to their sources, and see which inputs ACDT estimates.</p>
       <h2>Aircraft dimensions</h2>
       <p>Use these publications to check the overall length and wingspan of each fixed-wing preset. The generic airframe is an illustrative model. ACDT estimates cross-sections, component positions and antenna locations for all presets.</p>
       <table aria-label="Fixed-wing dimensional references">
@@ -69,6 +72,29 @@
           <tr><th scope="row">Embraer Praetor 600</th><td><a href="https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf#page=19">Embraer drawings, p. 19</a></td></tr>
         </tbody>
       </table>
+      <h2>Helicopter rotor data</h2>
+      <p>These are the blade counts and nominal speeds ACDT uses at 100% rotor speed. The Bell 412 preset draws on Bell 412SP data. The Black Hawk preset uses UH-60A data. Other variants may differ.</p>
+      <table aria-label="Helicopter rotor references">
+        <thead><tr><th scope="col">Helicopter</th><th scope="col">Rotor settings and references</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Bell 412</th>
+            <td>
+              <p><strong>Main rotor</strong> · 4 blades at 324 RPM. See the <a href="https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_IM_R106_Bell_212_412_Issue_05.pdf#page=40">EASA Bell 212/412 type certificate data sheet, p. 40</a>.</p>
+              <p><strong>Tail rotor</strong> · 2 blades at 1,660 RPM. The <a href="https://sar.tpad.police.go.th/downloads/dynamic/dynamic-38238139.pdf#page=118">Bell 412SP Pilot Training Manual, LIM-16</a> lists dimensions and speeds for both rotors.</p>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Sikorsky UH-60 Black Hawk</th>
+            <td>
+              <p><strong>Main rotor</strong> · 4 blades at 258 RPM. See <a href="https://ntrs.nasa.gov/api/citations/20200003148/downloads/20200003148.pdf#page=11">NASA UH-60A rotor parameters, Table 1</a>.</p>
+              <p><strong>Tail rotor</strong> · 4 blades at 1,190 RPM. See <a href="https://ntrs.nasa.gov/api/citations/19980234596/downloads/19980234596.pdf#page=14">NASA UH-60A specifications, Table 2.1</a> for dimensions and <a href="https://ntrs.nasa.gov/api/citations/20180003214/downloads/20180003214.pdf#page=19">NASA’s UH-60A model, p. 19</a> for speed and shaft angle.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>ACDT uses rotor speed, blade count, rotor radius and blade width to estimate how often blades cross the satellite path and how long each crossing lasts. It approximates the cabin shape, hub positions, distance from each hub to the start of the blades, and antenna locations.</p>
+      <p>A crossing tells you when a blade passes through the signal path. The percentage of time obstructed does not tell you how much signal power is lost. By default, received power and link margin exclude blade loss. Advanced RF analysis uses an assumed loss or a profile you import.</p>
       <h2>Orbital elements and satellite selection</h2>
       <p>ACDT reads <a href="https://celestrak.org/NORAD/documentation/gp-data-formats.php">CelesTrak General Perturbations (GP) data</a> in CSV format. The hosted simulator uses snapshots saved during deployment. The snapshot time tells you when the data was retrieved. Each record’s epoch tells you when its orbital elements apply.</p>
       <ul>

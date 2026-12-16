@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACDT – Aircraft Connectivity Digital Twin &amp; SATCOM Simulator</title>
-  <meta name="description" content="Simulate aircraft satellite connectivity, coverage, antenna radiation patterns, aircraft attitude and satellite visibility in an interactive 3D environment.">
+  <meta name="description" content="Simulate aircraft satellite connectivity for fixed-wing aircraft and helicopters. Compare antenna locations, rotor obstruction and link margin along flight routes.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://acdt.app/">
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://acdt.app/#simulator","name":"Aircraft Connectivity Digital Twin","alternateName":"ACDT","description":"Explore how satellite visibility, aircraft attitude, and antenna placement affect connectivity in flight.","url":"https://acdt.app/","image":"https://acdt.app/assets/acdt-social-preview.jpg","applicationCategory":"Engineering","browserRequirements":"JavaScript is required for the simulator. WebGL 2 is required for the 3D antenna preview."}</script>
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=d42e3461e3d4">
+  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -60,7 +60,8 @@
         <div class="capability-list">
           <article><h3>Satellite visibility</h3><p>Track satellites and see which are above your minimum elevation.</p></article>
           <article><h3>Airframe blockage</h3><p>Test how heading, pitch, bank, and antenna placement change the line of sight.</p></article>
-          <article><h3>Downlink margin</h3><p>Apply an antenna gain pattern or a beamwidth estimate at a fixed point or along a KML flight path.</p></article>
+          <article><h3>Downlink margin</h3><p>See how much signal loss a link can tolerate at one location or along a flight route.</p></article>
+          <article><h3>Helicopter rotor interference</h3><p>See how often blades cross the satellite path and how long each crossing lasts.</p></article>
         </div>
       </section></main>
   <footer>

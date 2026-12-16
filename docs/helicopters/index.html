@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helicopters | ACDT Docs</title>
+  <meta name="description" content="Compare helicopter antenna locations, interpret blade crossings and explore optional RF attenuation.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/helicopters/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/helicopters/">
+  <meta property="og:title" content="Helicopters | ACDT Docs">
+  <meta property="og:description" content="Compare helicopter antenna locations, interpret blade crossings and explore optional RF attenuation.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Helicopters | ACDT Docs">
+  <meta name="twitter:description" content="Compare helicopter antenna locations, interpret blade crossings and explore optional RF attenuation.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
+  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/" aria-current="page">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Release history</p>
+        <ul><li><a href="/docs/change-log/">Change log</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
+    <h1>Helicopters</h1>
+    <p class="lede">Compare helicopter antenna locations, interpret blade crossings and explore optional RF attenuation.</p>
+      <p>Start with <strong>Advanced RF analysis</strong> switched off. You can compare how often blades cross the path to a satellite and how much extra signal loss each antenna location can tolerate without guessing how much loss a blade causes.</p>
+      <h2>Check an antenna location</h2>
+      <ol>
+        <li>In <strong>Settings</strong>, load satellites, set a location and enable <strong>Aircraft simulation</strong>. You can also load a KML flight.</li>
+        <li>Under <strong>Antenna parameters</strong>, open <strong>Aircraft and Antenna Setup</strong>. Set <strong>Aircraft type</strong> to <strong>Helicopter</strong>, choose your model, select a mount and close the dialog.</li>
+        <li>Choose <strong>Main</strong>, <strong>Tail</strong> or <strong>Combined</strong>. Select <strong>Evaluate antenna</strong> in the toolbar to see the strongest eligible link by nominal received power.</li>
+        <li>To compare mounts on the same link, select a satellite on the map and use the <strong>Satellite</strong> view. Keep the time, aircraft attitude and antenna pointing the same when changing mounts. The strongest satellite on the map can change with the mount.</li>
+      </ol>
+      <h2>Read the satellite link assessment</h2>
+      <p><strong>Rx power</strong> is the estimated signal power at the receiver. <strong>Link margin</strong> tells you how far that power is above or below receiver sensitivity. A margin of +12 dB means another 12 dB of loss would bring the signal to the threshold. A negative margin means it is already below the threshold.</p>
+      <h2>What does the rotor obstruction percentage mean?</h2>
+      <p><strong>Time obstructed</strong> is the percentage of time a blade crosses the path between the antenna and the satellite. Imagine a four-blade rotor turning at 300 revolutions per minute (RPM). If the path passes through the area swept by the blades, each blade crosses it once per revolution.</p>
+      <h3>From rotor RPM to obstruction percentage</h3>
+      <p>For a single rotor, let <var>N</var> be the number of blades, <var>R</var> the rotor speed in RPM and <var>t</var> the duration of one crossing in milliseconds (ms). Assume a 10 ms crossing for this example.</p>
+      <ol>
+        <li><strong>Blade passages per second</strong> = N × R ÷ 60. At 300 RPM the rotor turns 5 times per second, so 4 blades make 20 passages per second.</li>
+        <li><strong>Passage interval</strong> = 60,000 ÷ (N × R) ms. A blade enters the path every 60,000 ÷ (4 × 300) = 50 ms.</li>
+        <li><strong>Obstruction (%)</strong> = 100 × t ÷ passage interval = N × R × t ÷ 600. Substituting the values gives 4 × 300 × 10 ÷ 600 = <strong>20%</strong>.</li>
+      </ol>
+      <figure class="rotor-example rotor-cycle">
+        <strong>One 50 ms passage interval</strong>
+        <svg viewBox="0 0 300 100" role="img" aria-label="A blade obstructs the path from 0 to 10 ms. The path is clear from 10 to 50 ms.">
+          <text x="14" y="18">Blade</text><text x="177" y="18" text-anchor="middle">Clear path</text>
+          <rect x="15" y="27" width="54" height="36" fill="var(--accent)"/>
+          <rect x="69" y="27" width="216" height="36" fill="#30485f"/>
+          <g text-anchor="middle" font-weight="600">
+            <text x="42" y="50" fill="#111a26">10 ms</text>
+            <text x="177" y="50">40 ms</text>
+          </g>
+          <path d="M15 64v6 M69 64v6 M123 64v6 M177 64v6 M231 64v6 M285 64v6" stroke="var(--muted)"/>
+          <g text-anchor="middle">
+            <text x="15" y="87">0</text><text x="69" y="87">10</text><text x="123" y="87">20</text>
+            <text x="177" y="87">30</text><text x="231" y="87">40</text><text x="281" y="87">50 ms</text>
+          </g>
+        </svg>
+        <figcaption>10 ms obstructed ÷ 50 ms total × 100 = <b>20% obstructed</b></figcaption>
+      </figure>
+      <details>
+        <summary>How does ACDT calculate crossing duration?</summary>
+        <p>RPM alone cannot determine the percentage. ACDT uses blade width (chord) <var>c</var> and the distance <var>r</var> from the rotor axis to the point where the satellite path crosses the rotor disc. Both lengths use the same units. A path outside the swept area has zero blade obstruction.</p>
+        <p>For a path within the swept area, one blade covers an angle <var>θ</var> = 2 × arcsin(c ÷ (2 × r)) in radians. One revolution takes 60,000 ÷ R ms, so the crossing duration is <strong>t = (θ ÷ (2π)) × (60,000 ÷ R) ms</strong>.</p>
+        <p>Substituting this duration gives <strong>obstruction (%) = 100 × min(1, N × θ ÷ (2π))</strong>. RPM cancels out. With the same geometry, doubling the speed to 600 RPM halves the crossing duration to 5 ms and the interval to 25 ms. The path remains obstructed for 20% of each cycle.</p>
+      </details>
+      <p>At 300 RPM, the pattern repeats four times in 200 ms, giving 40 ms of obstruction. The signal could stay above receiver sensitivity throughout all four crossings. You need the link margin and the amount of signal loss to know whether it falls below that threshold.</p>
+      <p>Use the <strong>Rotor</strong> view to compare directions. For a single rotor, obstruction covers one repeating cycle. Combined mode counts overlapping crossings once and shows the longest continuous crossing in a 200 ms window.</p>
+      <h2 id="advanced-rf-analysis">Advanced RF analysis</h2>
+      <p>A fade is a temporary drop in received power. Geometry tells you when a blade crosses the path. A fade model adds an estimate of how much the signal drops during that crossing.</p>
+      <p>In <strong>Antenna parameters</strong>, expand <strong>Advanced RF analysis</strong>, choose a <strong>Fade model</strong> and select <strong>Evaluate antenna</strong> again. Collapsing the section keeps the chosen model active. Select <strong>Off · geometry only</strong> to return to the default.</p>
+      <ul>
+        <li><strong>Off · geometry only</strong> keeps blade loss out of Rx power and margin. Use this for routine mount comparisons.</li>
+        <li><strong>Measured profile · CSV</strong> uses a file of blade losses measured at the displayed frequency. Choose a profile representative of your aircraft and antenna installation.</li>
+        <li><strong>Assumed · flat</strong> applies the peak blade loss you enter for the entire crossing.</li>
+        <li><strong>Assumed · triangular</strong> starts at zero loss, reaches the entered peak halfway through the crossing and returns to zero at the end.</li>
+      </ul>
+      <h3>Why the fade shape matters</h3>
+      <p>Zoom in on the 10 ms blade crossing above. Each graph starts with +12 dB of link margin. The shaded area spans blade entry to exit. The blue line shows link margin over time. Where it dips below the dashed orange line at 0 dB, received power falls below sensitivity.</p>
+      <div class="fade-examples"><figure class="rotor-example">
+      <strong>Off · geometry only</strong>
+      <svg viewBox="0 0 288 156" role="img" aria-label="Off · geometry only. Link margin during a 10 ms crossing, 0 ms below 0 dB.">
+        <rect x="56" y="20" width="200" height="100" fill="var(--accent)" opacity=".09"/>
+        <path d="M56 20V120H256V20 M156 20V120" stroke="var(--border)" fill="none"/>
+        <text x="4" y="13">dB</text>
+        <text x="33" y="34" text-anchor="end">+12</text>
+        <text x="33" y="82" text-anchor="end">0</text>
+        <text x="33" y="114" text-anchor="end">−8</text>
+        <path d="M40 78H272" stroke="#ffb677" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <polyline points="40,30 56,30 56,30 256,30 256,30 272,30" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+        <g text-anchor="middle"><text x="56" y="139">0</text><text x="156" y="139">5</text><text x="256" y="139">10 ms</text></g>
+      </svg>
+      <figcaption><b>0 ms</b> below sensitivity</figcaption>
+    </figure><figure class="rotor-example">
+      <strong>Assumed · flat</strong>
+      <svg viewBox="0 0 288 156" role="img" aria-label="Assumed · flat. Link margin during a 10 ms crossing, 10 ms below 0 dB.">
+        <rect x="56" y="20" width="200" height="100" fill="var(--accent)" opacity=".09"/>
+        <path d="M56 20V120H256V20 M156 20V120" stroke="var(--border)" fill="none"/>
+        <text x="4" y="13">dB</text>
+        <text x="33" y="34" text-anchor="end">+12</text>
+        <text x="33" y="82" text-anchor="end">0</text>
+        <text x="33" y="114" text-anchor="end">−8</text>
+        <path d="M40 78H272" stroke="#ffb677" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <polyline points="40,30 56,30 56,110 256,110 256,30 272,30" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+        <g text-anchor="middle"><text x="56" y="139">0</text><text x="156" y="139">5</text><text x="256" y="139">10 ms</text></g>
+      </svg>
+      <figcaption><b>10 ms</b> below sensitivity</figcaption>
+    </figure><figure class="rotor-example">
+      <strong>Assumed · triangular</strong>
+      <svg viewBox="0 0 288 156" role="img" aria-label="Assumed · triangular. Link margin during a 10 ms crossing, 4 ms below 0 dB.">
+        <rect x="56" y="20" width="200" height="100" fill="var(--accent)" opacity=".09"/>
+        <path d="M56 20V120H256V20 M156 20V120" stroke="var(--border)" fill="none"/>
+        <text x="4" y="13">dB</text>
+        <text x="33" y="34" text-anchor="end">+12</text>
+        <text x="33" y="82" text-anchor="end">0</text>
+        <text x="33" y="114" text-anchor="end">−8</text>
+        <path d="M40 78H272" stroke="#ffb677" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <polyline points="40,30 56,30 56,30 156,110 256,30 256,30 272,30" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+        <g text-anchor="middle"><text x="56" y="139">0</text><text x="156" y="139">5</text><text x="256" y="139">10 ms</text></g>
+      </svg>
+      <figcaption><b>4 ms</b> below sensitivity</figcaption>
+    </figure><figure class="rotor-example">
+      <strong>CSV · synthetic example</strong>
+      <svg viewBox="0 0 288 156" role="img" aria-label="CSV · synthetic example. Link margin during a 10 ms crossing, 2.86 ms below 0 dB.">
+        <rect x="56" y="20" width="200" height="100" fill="var(--accent)" opacity=".09"/>
+        <path d="M56 20V120H256V20 M156 20V120" stroke="var(--border)" fill="none"/>
+        <text x="4" y="13">dB</text>
+        <text x="33" y="34" text-anchor="end">+12</text>
+        <text x="33" y="82" text-anchor="end">0</text>
+        <text x="33" y="114" text-anchor="end">−8</text>
+        <path d="M40 78H272" stroke="#ffb677" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <polyline points="40,30 56,30 56,30 106,54 156,110 206,54 256,30 256,30 272,30" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+        <g text-anchor="middle"><text x="56" y="139">0</text><text x="156" y="139">5</text><text x="256" y="139">10 ms</text></g>
+      </svg>
+      <figcaption><b>2.86 ms</b> below sensitivity</figcaption>
+    </figure></div>
+      <p>With analysis off, ACDT applies no blade loss. The other examples use a hypothetical peak loss of 20 dB, bringing the minimum margin to −8 dB. The flat fade stays below the threshold for all 10 ms. The triangular fade crosses the threshold at 3 ms and recovers at 7 ms. The sample CSV has a narrower peak, so the dip lasts about 2.86 ms.</p>
+      <p>For the repeating pattern above, a triangular fade gives 4 ms below sensitivity every 50 ms, or <strong>8% of the time</strong>. The path is still <strong>20% obstructed</strong> in every example.</p>
+      <h3>Read the 200 ms chart</h3>
+      <p>The nominal line shows margin before blade loss. The affected line shows margin after subtracting the modeled loss. Where it dips below the 0 dB line, received power falls below sensitivity. In Combined mode, both rotors use the same profile and the larger loss applies during overlaps.</p>
+      <ul>
+        <li><strong>Minimum Rx</strong> and <strong>Minimum margin</strong> show the lowest modeled values in the window.</li>
+        <li><strong>Below sensitivity</strong> totals all time below 0 dB and shows it as a percentage of the window. <strong>Longest time below</strong> measures the longest uninterrupted dip.</li>
+        <li><strong>Geometric obstruction</strong> counts time with a blade in the path, even when the margin stays positive. These results alone cannot predict packet loss or whole-flight availability.</li>
+      </ul>
+      <h3>Import a measured profile</h3>
+      <p>Choose <strong>Blade fade CSV</strong> and supply a file up to 64 KiB with the header <code>frequency_mhz,fraction,loss_db</code> and 2–256 data rows. Repeat the displayed frequency in MHz on every row. Increase the fraction strictly from 0 at blade entry to 1 at exit. Enter loss relative to clear-path power from 0 to 200 dB. ACDT interpolates linearly between samples.</p>
+      <p>The <a href="/assets/blade-fade-example.csv" download>example CSV</a> uses synthetic Iridium data to demonstrate the file format. See <a href="/docs/data-sources/">Data sources and references</a> for rotor specifications and modeling assumptions.</p></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>

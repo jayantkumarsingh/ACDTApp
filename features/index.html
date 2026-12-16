@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulator features | ACDT</title>
-  <meta name="description" content="Explore satellite visibility, aircraft antenna setup, antenna radiation patterns, and downlink margin in ACDT.">
+  <meta name="description" content="Compare antenna locations on fixed-wing aircraft and helicopters, then replay a flight to see where satellite coverage changes.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://acdt.app/features/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACDT">
   <meta property="og:url" content="https://acdt.app/features/">
   <meta property="og:title" content="Simulator features | ACDT">
-  <meta property="og:description" content="Explore satellite visibility, aircraft antenna setup, antenna radiation patterns, and downlink margin in ACDT.">
+  <meta property="og:description" content="Compare antenna locations on fixed-wing aircraft and helicopters, then replay a flight to see where satellite coverage changes.">
   <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -19,13 +19,13 @@
   <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Simulator features | ACDT">
-  <meta name="twitter:description" content="Explore satellite visibility, aircraft antenna setup, antenna radiation patterns, and downlink margin in ACDT.">
+  <meta name="twitter:description" content="Compare antenna locations on fixed-wing aircraft and helicopters, then replay a flight to see where satellite coverage changes.">
   <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=d42e3461e3d4">
+  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -43,15 +43,24 @@
   <main id="main"><article class="reading">
     
     <h1>Simulator features</h1>
-    <p class="lede">Explore satellite visibility, aircraft antenna setup, antenna radiation patterns, and downlink margin in ACDT.</p>
+    <p class="lede">Compare antenna locations on fixed-wing aircraft and helicopters, then replay a flight to see where satellite coverage changes.</p>
       <h2>Satellite coverage and visibility</h2>
-      <p>Plot satellites using <a href="https://celestrak.org/">CelesTrak</a> orbital data. Select a satellite to inspect its position, coverage footprint, and line of sight to the aircraft.</p>
+      <p>Track Iridium NEXT or Viasat / Inmarsat L-band satellites using <a href="https://celestrak.org/">CelesTrak</a> orbital data. Select a satellite to inspect its footprint and line of sight. Use the sky view to see which satellites clear your minimum elevation and the forecast to check visibility over the next hour.</p>
+      <p><a href="/docs/satellite-visibility/">Read the sky view and forecast</a></p>
       <h2>Aircraft and antenna setup</h2>
-      <p>Choose an airframe and antenna location. Adjust pointing and review the installation in the 3D preview. The simulator checks whether modeled airframe geometry blocks the satellite direction.</p>
+      <p>Choose a fixed-wing aircraft or helicopter. Try a preset mount or place the antenna on the aircraft surface in the 3D preview. Adjust antenna pointing and aircraft attitude to see when the airframe blocks the path to a satellite.</p>
+      <p><a href="/docs/aircraft-and-antenna/">Set up an aircraft and antenna</a></p>
+      <h2>Helicopter rotor interference</h2>
+      <p>Watch the blades cross the satellite path in the 3D preview. Use the sky overlay to compare crossing duration and the percentage of time obstructed across different directions. Inspect the main rotor, tail rotor or both together.</p>
+      <p><a href="/docs/helicopters/">Interpret rotor obstruction</a></p>
+      <h2>Advanced RF analysis</h2>
+      <p>A blade crossing can occur while the signal stays above receiver sensitivity. Explore how much the signal would drop using an assumed loss or an imported attenuation profile. The chart shows how far link margin dips and how long it stays below 0 dB.</p>
+      <p><a href="/docs/helicopters/#advanced-rf-analysis">Compare fade models and read the chart</a></p>
       <h2>Downlink analysis and flight replay</h2>
-      <p>Import directional antenna gain from CSV, or use peak gain and beamwidth to estimate it. Replay a KML flight path and examine how visibility and link margin change along the route.</p>
+      <p>Import an antenna gain pattern from CSV or estimate gain using peak gain and beamwidth. Compare received power with receiver sensitivity to see the available link margin. Replay a KML flight and jump to points where the margin falls below zero.</p>
+      <p><a href="/docs/antenna-gain/">Understand link margin</a> · <a href="/docs/kml-replay/">Replay a KML flight</a></p>
       <h2>Compare antenna coverage across routes</h2>
-      <p>Upload 2 to 20 KML flight routes to find the preset mount with the highest average coverage or check coverage at a custom antenna location. Each route has equal weight, so you can see how a mount performs across different flights and where coverage drops.</p>
+      <p>Compare 2 to 20 KML routes to find the preset mount with the highest average coverage or check a custom location. Each route carries equal weight. For helicopters, review rotor exposure separately to see how often blades cross otherwise clear paths on each route.</p>
       <p><a href="/docs/compare-routes/">Learn how route coverage is calculated</a></p></article></main>
   <footer>
     <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>

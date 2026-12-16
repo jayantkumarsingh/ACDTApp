@@ -52,7 +52,10 @@ h1 { font-size: clamp(2.6rem, 5.7vw, 5.5rem); letter-spacing: -.055em; text-wrap
 .capabilities { padding-block: clamp(1.8rem, 3vw, 2.65rem) 3.25rem; border-block-start: 1px solid var(--border); }
 .section-heading { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
 .section-heading h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 650; }
-.capability-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
+.capability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
+@media (min-width: 68rem) {
+  .capability-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .capability-list article { border-block-start: 1px solid var(--border); padding-block-start: 1rem; }
 .capability-list h3 { font-size: 1.05rem; font-weight: 650; }
 .capability-list p { color: var(--muted); margin-bottom: 0; }
@@ -140,3 +143,20 @@ footer { border-top: 1px solid var(--border); }
   .capability-list { grid-template-columns: 1fr; }
   .feedback-fields { grid-template-columns: 1fr; }
 }
+.fade-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.rotor-example {
+  margin: 0;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  font-variant-numeric: tabular-nums;
+}
+.rotor-cycle { max-width: 34rem; }
+.rotor-example svg { display: block; width: 100%; margin-block: .5rem; fill: currentColor; font-size: 14px; }
+.rotor-example figcaption { color: var(--muted); }
+.rotor-example b { color: var(--accent); }
