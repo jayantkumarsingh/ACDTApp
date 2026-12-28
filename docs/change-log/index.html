@@ -25,7 +25,7 @@
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
+  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
     <nav class="docs-topics" aria-label="Documentation topics">
       <div class="docs-topic-group">
         <p>Using the simulator</p>
-        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/vdl-mode-2/">VDL Mode 2</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
       </div><div class="docs-topic-group">
         <p>Reference</p>
         <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
@@ -56,7 +56,14 @@
     <article class="reading" id="docs-content" tabindex="-1">
     <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Release history</p>
     <h1>Change log</h1>
-    <p class="lede">Follow the release timeline for ACDT.</p><p>This timeline highlights features published on acdt.app. Dates follow Eastern time. December 8, 2026 marked ACDT’s first major public release.</p>
+    <p class="lede">Follow the release timeline for ACDT.</p><p>Upcoming changes appear first. Published releases use Eastern time. December 8, 2026 marked ACDT’s first major public release.</p>
+<h2>December 28, 2026</h2>
+<p>Released on ACDTApp and ACDTApp2.</p>
+<ul><li>Map labels, RF settings and results now name the transmitter and receiver for each satellite and VDL path. Arrows point toward the receiver.</li></ul>
+<ul><li>The aircraft map label shows uplink and downlink margins and received power for two-way SATCOM and VDL Mode 2. Amber identifies the limiting direction and red flags a failed threshold.</li></ul>
+<ul><li>Added optional aircraft transmit for Iridium and Inmarsat. Live and route assessments can now require both uplink and downlink margins to pass on the same satellite.</li></ul>
+<ul><li>VDL Mode 2 now imports per-station RF profiles. The Antenna tab shows only missing defaults. Inspect each value's source and reset station overrides individually.</li></ul>
+<ul><li>Separated antenna patterns from radio settings. Imported patterns display their frequency and peak gain. VHF radios use one power input with a choice of watts or dBm.</li><li>Overview now assesses the current RF link automatically. Use Analyze Route on a KML flight to review estimated coverage, outage duration and gap locations across Iridium, Inmarsat or VDL Mode 2.</li><li>Added guided aircraft, antenna and RF setup after the first network load. Reopen it from the toolbar or use the Antenna tab for individual adjustments.</li><li>Switch between Iridium LEO, Inmarsat GEO and VDL Mode 2 directly in the toolbar. On phones the selector sits below the main controls.</li><li>Added VDL Mode 2 alongside Iridium and Inmarsat in the Connectivity Simulator. Load community ground stations or import a local CSV, then filter by provider or assigned frequency.</li><li>Place a VHF antenna on the aircraft and configure the aircraft radio, default ground profile and individual station overrides. Inspect the radio horizon and both uplink and downlink margins. Predicted RF feasibility does not guarantee network service.</li><li>Predict coverage along a KML flight and export snapshots, recorded RF measurements from the simulation or route predictions as timestamped JSON.</li><li>Updated the homepage, Features and About pages. The new VDL Mode 2 guide includes a worked link budget and explains the model assumptions.</li><li>Added the proprietary ACDT licence and clarified the terms for earlier MIT releases.</li></ul>
 <h2>December 15, 2026</h2>
 <ul><li>Added helicopter simulation with animated blades and a 3D view of the path from the antenna to a satellite or a point in the sky.</li><li>Added sky overlays for main and tail rotor crossings. Inspect either rotor or both together to see how often blades cross a signal path and how long each crossing lasts.</li><li>Added rotor exposure to KML flight replay and route comparisons so you can locate affected flight segments and compare antenna mounts.</li><li>Added a link assessment that shows received power and link margin alongside rotor crossings. Optional Advanced RF analysis charts how assumed or imported blade losses affect margin over 200 milliseconds.</li></ul>
 <h2>December 12, 2026</h2>

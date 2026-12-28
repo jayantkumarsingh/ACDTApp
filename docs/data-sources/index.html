@@ -25,7 +25,7 @@
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
+  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
     <nav class="docs-topics" aria-label="Documentation topics">
       <div class="docs-topic-group">
         <p>Using the simulator</p>
-        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/vdl-mode-2/">VDL Mode 2</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
       </div><div class="docs-topic-group">
         <p>Reference</p>
         <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/" aria-current="page">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
@@ -102,6 +102,9 @@
         <li><strong>Viasat / Inmarsat L-band</strong> combines the <a href="https://celestrak.org/NORAD/elements/gp.php?NAME=INMARSAT&amp;FORMAT=CSV">Inmarsat name query (CSV)</a> with <a href="https://celestrak.org/NORAD/elements/gp.php?CATNR=39215&amp;FORMAT=CSV">Alphasat (CSV)</a>. ACDT keeps Inmarsat-4 F1, F2 and F3 (28628, 28899, 33278), Alphasat (39215) and Inmarsat-6 F1 (50319).</li>
       </ul>
       <p><a href="https://github.com/shashwatak/satellite-js">satellite.js</a> propagates the elements with SGP4 and calculates observer look angles. For the underlying algorithm, see Vallado et al., <a href="https://celestrak.org/publications/AIAA/2006-6753/"><cite>Revisiting Spacetrack Report #3</cite></a>. The <a href="/docs/mathematical-model/">mathematical model</a> explains how ACDT turns those positions into visibility predictions.</p>
+      <h2 id="vdl-stations">VDL Mode 2 ground stations</h2>
+      <p><a href="https://github.com/airframesio/data/blob/master/csv/vdl/ground-stations.csv">Airframes.io</a> maintains the community station catalogue. ACDT downloads the <a href="https://raw.githubusercontent.com/airframesio/data/master/csv/vdl/ground-stations.csv">original CSV</a> on request and uses airport coordinates as approximate station locations. The file provides no frequencies, operators or antenna heights.</p>
+      <p>The free dataset is available for <a href="https://github.com/airframesio/data#non-commercial-license">non-commercial use</a>. Commercial projects require a <a href="https://github.com/airframesio/data#commercial-license">commercial licence</a>.</p>
       <h2>Radio and antenna inputs</h2>
       <p><a href="https://www.itu.int/rec/R-REC-P.525/">ITU-R P.525</a> describes free-space attenuation. ACDT uses reference frequencies of 1,621.25 MHz for Iridium and 1,542 MHz for Inmarsat. These are modeling choices. An imported antenna pattern supplies its own frequency and directional gain.</p>
       <p>Transmit EIRP, cable loss and receiver sensitivity come from the simulation settings. Check them against your equipment and service documentation before interpreting <a href="/docs/antenna-gain/">link margin</a>. Orbital elements alone cannot establish beam coverage or service availability.</p>

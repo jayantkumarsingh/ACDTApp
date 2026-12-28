@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About the project | ACDT</title>
-  <meta name="description" content="Aircraft Connectivity Digital Twin (ACDT) helps engineers, antenna installers and researchers assess satellite links on fixed-wing aircraft and helicopters.">
+  <meta name="description" content="Aircraft Connectivity Digital Twin (ACDT) helps engineers, antenna installers and researchers assess satellite and terrestrial links on fixed-wing aircraft and helicopters.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://acdt.app/about/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACDT">
   <meta property="og:url" content="https://acdt.app/about/">
   <meta property="og:title" content="About the project | ACDT">
-  <meta property="og:description" content="Aircraft Connectivity Digital Twin (ACDT) helps engineers, antenna installers and researchers assess satellite links on fixed-wing aircraft and helicopters.">
+  <meta property="og:description" content="Aircraft Connectivity Digital Twin (ACDT) helps engineers, antenna installers and researchers assess satellite and terrestrial links on fixed-wing aircraft and helicopters.">
   <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -19,13 +19,13 @@
   <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About the project | ACDT">
-  <meta name="twitter:description" content="Aircraft Connectivity Digital Twin (ACDT) helps engineers, antenna installers and researchers assess satellite links on fixed-wing aircraft and helicopters.">
+  <meta name="twitter:description" content="Aircraft Connectivity Digital Twin (ACDT) helps engineers, antenna installers and researchers assess satellite and terrestrial links on fixed-wing aircraft and helicopters.">
   <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
+  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -43,15 +43,19 @@
   <main id="main"><article class="reading">
     
     <h1>About the project</h1>
-    <p class="lede">Aircraft Connectivity Digital Twin (ACDT) helps engineers, antenna installers and researchers assess satellite links on fixed-wing aircraft and helicopters.</p>
+    <p class="lede">Aircraft Connectivity Digital Twin (ACDT) helps engineers, antenna installers and researchers assess satellite and terrestrial links on fixed-wing aircraft and helicopters.</p>
       <h2>Project purpose</h2>
-      <p>Where could an antenna go, and when might it lose sight of a satellite? ACDT brings satellite orbits, aircraft attitude and antenna gain together in a browser so you can compare mounting options and identify parts of a flight worth investigating.</p>
+      <p>Where should an antenna go? What happens to a link when the aircraft banks? ACDT brings flight tracks, antenna patterns, satellite orbits and ground stations together in a browser. Engineers can compare installations, and students can explore how geometry affects received power.</p>
       <h2>Model scope</h2>
       <p>ACDT uses simplified aircraft geometry to estimate when the airframe or rotor blades intersect a satellite path. A crossing alone cannot tell you how much signal power is lost.</p>
       <p>Received power and link margin depend on the link budget and antenna gain. You can import a measured antenna pattern. For helicopters, optional RF analysis also accepts measured blade attenuation profiles or assumed fades. Validate predictions against measurements from the actual installation before relying on them for aircraft-specific decisions.</p>
+      <p>VDL Mode 2 estimates two-way RF feasibility over smooth Earth. Airport coordinates approximate transmitter locations. Terrain, channel loading, access permissions and network outages can change actual service. Use ACDT for simulation and evaluation only. It is unsuitable for operational flight decisions.</p>
       <h2>Project development</h2>
+      <p>The Connectivity Simulator evaluates one network at a time. A future Predictive Bearer Management Simulator is planned to compare networks and investigate when to switch between them.</p>
       <p>Follow new features in the <a href="/docs/change-log/">Change log</a>. To review how ACDT produces its estimates, explore the <a href="/docs/mathematical-model/">Mathematical model</a> and <a href="/docs/data-sources/">Data sources and references</a>.</p>
-      <h2>Data and maps</h2>
+      <h2>Licence and acknowledgements</h2>
+      <p>© 2026 Jayant Singh. All rights reserved. The proprietary ACDT licence permits personal, educational and non-commercial evaluation through the authorized hosted application. See the <a href="/LICENSE.txt">full licence</a> for terms. Third-party software and datasets retain their own licences.</p>
+      <p>VDL station locations come from the <a href="/docs/data-sources/#vdl-stations">community station catalogue</a> or a user-supplied CSV.</p>
       <p>Orbital elements come from <a href="https://celestrak.org/">CelesTrak</a>. The simulator uses Leaflet and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> tiles.</p>
       <section aria-labelledby="feedback-heading">
         <h2 id="feedback-heading">Feedback</h2>

@@ -25,7 +25,7 @@
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
+  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
     <nav class="docs-topics" aria-label="Documentation topics">
       <div class="docs-topic-group">
         <p>Using the simulator</p>
-        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/" aria-current="page">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/vdl-mode-2/">VDL Mode 2</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/" aria-current="page">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
       </div><div class="docs-topic-group">
         <p>Reference</p>
         <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
@@ -61,8 +61,8 @@
       <h2>Check an antenna location</h2>
       <ol>
         <li>In <strong>Settings</strong>, load satellites, set a location and enable <strong>Aircraft simulation</strong>. You can also load a KML flight.</li>
-        <li>Under <strong>Antenna parameters</strong>, open <strong>Aircraft and Antenna Setup</strong>. Set <strong>Aircraft type</strong> to <strong>Helicopter</strong>, choose your model, select a mount and close the dialog.</li>
-        <li>Choose <strong>Main</strong>, <strong>Tail</strong> or <strong>Combined</strong>. Select <strong>Evaluate antenna</strong> in the toolbar to see the strongest eligible link by nominal received power.</li>
+        <li>Under <strong>Antenna</strong>, open <strong>Aircraft and Antenna Setup</strong>. Set <strong>Aircraft type</strong> to <strong>Helicopter</strong>, choose your model, select a mount and close the dialog.</li>
+        <li>Choose <strong>Main</strong>, <strong>Tail</strong> or <strong>Combined</strong>. Overview automatically shows the strongest eligible link by nominal received power.</li>
         <li>To compare mounts on the same link, select a satellite on the map and use the <strong>Satellite</strong> view. Keep the time, aircraft attitude and antenna pointing the same when changing mounts. The strongest satellite on the map can change with the mount.</li>
       </ol>
       <h2>Read the satellite link assessment</h2>
@@ -104,7 +104,7 @@
       <p>Use the <strong>Rotor</strong> view to compare directions. For a single rotor, obstruction covers one repeating cycle. Combined mode counts overlapping crossings once and shows the longest continuous crossing in a 200 ms window.</p>
       <h2 id="advanced-rf-analysis">Advanced RF analysis</h2>
       <p>A fade is a temporary drop in received power. Geometry tells you when a blade crosses the path. A fade model adds an estimate of how much the signal drops during that crossing.</p>
-      <p>In <strong>Antenna parameters</strong>, expand <strong>Advanced RF analysis</strong>, choose a <strong>Fade model</strong> and select <strong>Evaluate antenna</strong> again. Collapsing the section keeps the chosen model active. Select <strong>Off · geometry only</strong> to return to the default.</p>
+      <p>In <strong>Antenna</strong>, expand <strong>Advanced RF analysis</strong>, choose a <strong>Fade model</strong> and review the live minimum margin. Collapsing the section keeps the chosen model active. Select <strong>Off · geometry only</strong> to return to the default.</p>
       <ul>
         <li><strong>Off · geometry only</strong> keeps blade loss out of Rx power and margin. Use this for routine mount comparisons.</li>
         <li><strong>Measured profile · CSV</strong> uses a file of blade losses measured at the displayed frequency. Choose a profile representative of your aircraft and antenna installation.</li>

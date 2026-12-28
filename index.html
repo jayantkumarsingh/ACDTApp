@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ACDT – Aircraft Connectivity Digital Twin &amp; SATCOM Simulator</title>
-  <meta name="description" content="Simulate aircraft satellite connectivity for fixed-wing aircraft and helicopters. Compare antenna locations, rotor obstruction and link margin along flight routes.">
+  <title>ACDT – Aircraft Connectivity Digital Twin | Connectivity Simulator</title>
+  <meta name="description" content="Simulate aircraft connectivity with Iridium LEO, Inmarsat GEO and VDL Mode 2. Evaluate antenna placement, coverage and link margins along a flight.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://acdt.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACDT">
   <meta property="og:url" content="https://acdt.app/">
   <meta property="og:title" content="Aircraft Connectivity Digital Twin">
-  <meta property="og:description" content="Explore how satellite visibility, aircraft attitude, and antenna placement affect connectivity in flight.">
+  <meta property="og:description" content="Evaluate Iridium, Inmarsat and VDL Mode 2 coverage, antenna placement and RF margins along a flight.">
   <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -19,13 +19,13 @@
   <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aircraft Connectivity Digital Twin">
-  <meta name="twitter:description" content="Explore how satellite visibility, aircraft attitude, and antenna placement affect connectivity in flight.">
+  <meta name="twitter:description" content="Evaluate Iridium, Inmarsat and VDL Mode 2 coverage, antenna placement and RF margins along a flight.">
   <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://acdt.app/#simulator","name":"Aircraft Connectivity Digital Twin","alternateName":"ACDT","description":"Explore how satellite visibility, aircraft attitude, and antenna placement affect connectivity in flight.","url":"https://acdt.app/","image":"https://acdt.app/assets/acdt-social-preview.jpg","applicationCategory":"Engineering","browserRequirements":"JavaScript is required for the simulator. WebGL 2 is required for the 3D antenna preview."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://acdt.app/#simulator","name":"Aircraft Connectivity Digital Twin","alternateName":"ACDT","description":"Evaluate Iridium, Inmarsat and VDL Mode 2 coverage, antenna placement and RF margins along a flight.","url":"https://acdt.app/","image":"https://acdt.app/assets/acdt-social-preview.jpg","applicationCategory":"Engineering","browserRequirements":"JavaScript is required for the simulator. WebGL 2 is required for the 3D antenna preview."}</script>
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
+  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -44,14 +44,15 @@
       <section class="hero">
         <div class="hero-copy">
           <h1>Aircraft Connectivity Digital Twin</h1>
+          <p class="lede">Explore satellite and ground links along your flight route with Iridium LEO, Inmarsat GEO and VDL Mode 2.</p>
         </div>
         <figure class="orbital-scene">
           <img class="hero-scene" src="/assets/orbital-link.svg" width="340" height="170"
             alt="An aircraft above Earth with dashed signal paths to two satellites">
         </figure>
         <div class="actions">
-          <a class="button" id="launch-simulator" href="/simulator/" data-launch-simulator>Launch Simulator <span aria-hidden="true">↗</span></a>
-          <a class="secondary" href="/docs/">Read the documentation <span aria-hidden="true">→</span></a>
+          <a class="button" id="launch-simulator" href="/simulator/" data-launch-simulator>Connectivity Simulator <span aria-hidden="true">↗</span></a>
+
         </div>
       </section>
       <section class="capabilities" aria-labelledby="capabilities-heading">
@@ -60,13 +61,13 @@
         <div class="capability-list">
           <article><h3>Satellite visibility</h3><p>Track satellites and see which are above your minimum elevation.</p></article>
           <article><h3>Airframe blockage</h3><p>Test how heading, pitch, bank, and antenna placement change the line of sight.</p></article>
-          <article><h3>Downlink margin</h3><p>See how much signal loss a link can tolerate at one location or along a flight route.</p></article>
+          <article><h3>VDL Mode 2 ground links</h3><p>Check the radio horizon and both link margins at each station along a flight.</p></article>
           <article><h3>Helicopter rotor interference</h3><p>See how often blades cross the satellite path and how long each crossing lasts.</p></article>
         </div>
       </section></main>
   <footer>
     <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
-    <a href="/simulator/" data-launch-simulator>Launch Simulator <span aria-hidden="true">↗</span></a>
+    <small>© 2026 Jayant Singh</small>
   </footer>
   <script>
     for (const link of document.querySelectorAll('[data-launch-simulator]')) {

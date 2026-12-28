@@ -1,0 +1,38 @@
+ACDT — Proprietary Software Licence
+
+Copyright (c) 2026 Jayant Singh.
+All rights reserved.
+
+This software, including its source code, compiled web builds,
+algorithms, documentation, graphical assets, and associated
+materials, is proprietary to the copyright holder, except where
+otherwise expressly identified.
+
+Permission is granted to access and use the publicly hosted
+application through its authorized web interfaces for personal,
+educational, and non-commercial evaluation purposes.
+
+Except as expressly permitted above or required by applicable
+law, no permission is granted to:
+
+- Copy, reproduce, modify, or redistribute the software.
+- Self-host, mirror, or republish the application.
+- Reverse-engineer, decompile, or disassemble the software.
+- Extract or reuse proprietary software components.
+- Create derivative works.
+- Commercialize, sublicense, or incorporate the software into
+  another product or service.
+
+Any additional rights require a prior written licence or
+assignment agreement from the copyright holder.
+
+Third-party software, libraries, and datasets remain subject
+to their respective licences and ownership rights.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED. THE SOFTWARE IS INTENDED FOR
+SIMULATION, RESEARCH, AND EVALUATION PURPOSES ONLY AND IS
+NOT INTENDED FOR OPERATIONAL FLIGHT SAFETY DECISIONS.
+
+For commercial licensing, partnership, or acquisition
+inquiries, contact the copyright holder.

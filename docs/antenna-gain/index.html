@@ -25,7 +25,7 @@
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
+  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
     <nav class="docs-topics" aria-label="Documentation topics">
       <div class="docs-topic-group">
         <p>Using the simulator</p>
-        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/" aria-current="page">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/vdl-mode-2/">VDL Mode 2</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/" aria-current="page">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
       </div><div class="docs-topic-group">
         <p>Reference</p>
         <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
@@ -58,17 +58,21 @@
     <h1>Antenna gain and link margin</h1>
     <p class="lede">Use estimated gain or a measured CSV pattern to evaluate received power and link margin.</p>
       <h2>Estimated and imported gain</h2>
-      <p><strong>Estimated gain</strong> uses peak gain and half-power beamwidth. To use measured directional gain, open <strong>Aircraft and Antenna Setup</strong> and select <strong>Import CSV</strong>.</p>
+      <p><strong>Estimated gain</strong> uses peak gain and half-power beamwidth. To use measured directional gain, open <strong>Aircraft &amp; Antenna</strong>, choose the <strong>Antenna</strong> step and select <strong>Import Pattern</strong> under <strong>Antenna pattern (CSV)</strong>. You can also import directly in the Antenna tab. The pattern summary shows the maximum gain in the file and its frequency. Choose <strong>Estimated gain</strong> under Gain source to return to the manual values.</p>
       <pre><code>frequency_mhz,theta_deg,phi_deg,gain_dbi</code></pre>
-      <p>Use one frequency per file and absolute gain in dBi. Theta is measured from the antenna’s +Z axis, and phi runs from +X toward +Y. The frequency must be within the selected network’s downlink band.</p>
+      <p>Use one frequency per file and absolute gain in dBi. Theta is measured from the antenna’s +Z axis, and phi runs from +X toward +Y. The frequency must be within the selected network’s satellite-to-aircraft band.</p>
       <table>
         <thead><tr><th scope="col">Network</th><th scope="col">CSV frequency</th></tr></thead>
         <tbody><tr><td>Iridium NEXT</td><td>1616–1626.5 MHz</td></tr><tr><td>Inmarsat L-band</td><td>1525–1559 MHz</td></tr></tbody>
       </table>
       <p>The evaluator interpolates between nearby gain samples and skips gaps in the measured grid. <strong>No pattern coverage</strong> means the available directions lack nearby measurements.</p>
-      <h2>Evaluate the downlink</h2>
-      <p>Set satellite EIRP, cable loss, and receiver sensitivity, then select <strong>Evaluate antenna</strong>. The simulator finds the strongest unblocked link above the minimum elevation. Received power is satellite EIRP plus receive antenna gain, minus free-space path loss and cable loss.</p>
-      <p><strong>Link margin</strong> is received power minus receiver sensitivity. A margin of 0 dB or higher meets the configured threshold.</p></article>
+      <h2>Evaluate the satellite-to-aircraft link</h2>
+      <p>Set satellite EIRP, cable loss and receiver sensitivity. With aircraft simulation enabled and a position set, <strong>RF Link Assessment</strong> in Overview updates automatically. The simulator finds the strongest unblocked link above the minimum elevation. Received power is satellite EIRP plus receive antenna gain, minus free-space path loss and cable loss.</p>
+      <p><strong>Link margin</strong> is received power minus receiver sensitivity. A margin of 0 dB or higher meets the configured threshold.</p>
+      <h2>Include aircraft transmit</h2>
+      <p>Under <strong>Antenna</strong>, open <strong>Aircraft → Satellite</strong> and enable <strong>Include aircraft transmit</strong> for the current satellite network. Replace the synthetic starting values of 40 dBm aircraft transmit power, 15 dBi satellite receive gain and -120 dBm satellite sensitivity as needed.</p>
+      <p>Aircraft EIRP adds directional gain to conducted power and subtracts cable loss. Satellite received power adds satellite receive gain and subtracts aircraft-to-satellite free-space loss. Iridium uses the satellite-to-aircraft frequency. Inmarsat uses a 1650 MHz reference. Both directions share the installation, pattern and rotor loss. Reusing a receive pattern at another frequency is an approximation.</p>
+      <p>Overview shows both margins. The aircraft label shows margin and received power for each direction. Amber highlights the limiting direction and red indicates a failed threshold. ACDT chooses the satellite with the best weaker-direction margin. Both directions must reach 0 dB on that satellite. Map power and rotor results follow the limiting receiver. These are RF estimates only. Satellite beam coverage and service access are outside this model.</p></article>
   </div></main>
   <footer>
     <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>

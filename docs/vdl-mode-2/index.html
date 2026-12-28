@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VDL Mode 2 | ACDT Docs</title>
+  <meta name="description" content="Check whether a ground station and an aircraft can receive each other, then find where the link weakens along a flight.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/vdl-mode-2/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/vdl-mode-2/">
+  <meta property="og:title" content="VDL Mode 2 | ACDT Docs">
+  <meta property="og:description" content="Check whether a ground station and an aircraft can receive each other, then find where the link weakens along a flight.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VDL Mode 2 | ACDT Docs">
+  <meta name="twitter:description" content="Check whether a ground station and an aircraft can receive each other, then find where the link weakens along a flight.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
+  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/vdl-mode-2/" aria-current="page">VDL Mode 2</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Release history</p>
+        <ul><li><a href="/docs/change-log/">Change log</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
+    <h1>VDL Mode 2</h1>
+    <p class="lede">Check whether a ground station and an aircraft can receive each other, then find where the link weakens along a flight.</p>
+      <h2>Load ground stations</h2>
+      <p>In the top bar choose <strong>VDL Mode 2</strong>. Select <strong>Load ground stations</strong> on the map for the <a href="/docs/data-sources/#vdl-stations">community catalogue</a>. Airport locations approximate transmitter sites. The summary counts skipped records. In Overview, use the refresh icon beside the dataset name to reload the catalogue. After a custom import, choose <strong>Use community dataset</strong> to switch back.</p>
+      <p>For surveyed sites, choose <strong>Download sample CSV</strong> and then <strong>Import Ground Stations</strong>. Files stay in your browser. Supply GS-ID, AirportLat and AirportLon in signed decimal degrees. Optional fields include Operator, FrequencyMHz, HeightM (mast above ground) and ElevationM (site above sea level). Separate multiple frequencies with semicolons. Review Validation errors for rejected line numbers.</p>
+      <h2>Inspect a link</h2>
+      <ol>
+        <li>Set an aircraft position and altitude or load a KML flight. Filter stations by airport, provider or assigned frequency where available.</li>
+        <li>Select a tower. If several stations share a marker, choose an ID. The dashed circle estimates the radio horizon. A station inside it can still fail either link budget.</li>
+        <li>In <strong>Antenna</strong>, open <strong>Aircraft and Antenna Setup</strong>. Choose a preset or use <strong>Place on aircraft</strong>, select a surface and confirm with <strong>Use this position</strong>. Changing airframe clears custom positions.</li>
+        <li>Set conducted transmit power in watts or dBm, gain, cable losses, sensitivity and required margin at each end. Under <strong>Antenna → VHF antenna pattern</strong>, select <strong>Import Pattern</strong> for a measured VHF CSV or <strong>Download Sample CSV</strong> for synthetic data at 136.975 MHz. A pattern applies only at its own frequency. Check the result again after changing heading, pitch or bank.</li>
+      </ol>
+      <p>With estimated gain, automatic tuning evaluates each station on its modeled channel. Fixed tuning requires a match. Importing a pattern fixes the radio to the CSV frequency. Choose <strong>Use Estimated Gain</strong> to restore your previous tuning. Set orientation in the 3D setup and use <strong>Aircraft transceiver</strong> for power, sensitivity, required margin and cable loss. System and polarization losses are under <strong>Advanced losses</strong>.</p>
+      <p>The map label follows the station assessed in Overview. Arrows point from the transmitter to the receiver. Ground station → Aircraft shows what the aircraft receives. Aircraft → Ground station shows what the station receives. The label shows raw margin and received power. Amber highlights the least spare margin after receiver requirements and red flags a shortfall.</p>
+      <h3>Ground station RF configuration</h3>
+      <p>Open <strong>Antenna</strong> to see how many stations have complete imported profiles and how many use defaults. Counts cover the entire dataset, even when filtered. Complete profiles need no additional setup. For partial imports, <strong>Missing parameter defaults</strong> shows only fields still needed. Community stations use <strong>Assumed RF parameters</strong>. Initial assumptions include 136.975 MHz, a 15 m mast and 0 m site elevation.</p>
+      <p>The sample contains two synthetic profiles. Keep FrequencyMHz, HeightM and ElevationM and fill the optional columns below to supply a full profile. Blank fields inherit defaults. Zero counts as supplied. Compatible rows with the same ID share one profile across frequencies. Conflicting values reject the later row.</p>
+      <ul>
+        <li>TxPowerDbm and SensitivityDbm give conducted power and receiver sensitivity in dBm. GainDbi gives antenna gain in dBi.</li>
+        <li>MinMarginDb, CableLossDb, SystemLossDb and PolarizationLossDb take nonnegative dB values.</li>
+        <li>Set ConstantGain to true or 1 for constant gain. For directional gain use false or 0 and supply BeamwidthDeg, AzimuthDeg clockwise from true north and ElevationDeg above local horizontal.</li>
+      </ul>
+      <p>Select a station and expand <strong>Ground radio</strong> to check each source. Choose <strong>Override station RF</strong> to edit individual fields. Each override takes priority over imported data, which takes priority over defaults. Use <strong>Reset</strong> for one field or <strong>Remove station override</strong> for the entire station.</p>
+      <h2>Effective Earth radius factor</h2>
+      <p>The factor k approximates atmospheric refraction by scaling the Earth radius used for the horizon. At k = 1 the model uses 6,371 km. The default 4/3 extends the horizon without changing slant range or free-space loss. A ground station can be below the aircraft horizontal plane and still have line of sight.</p>
+      <h2 id="link-budget">Two-way link budget</h2>
+      <figure class="vdl-path">
+        <strong>Ground station</strong><span>→<br>←</span><strong>Aircraft</strong>
+      </figure>
+      <p>Free-space loss in dB = 32.44 + 20 log₁₀(frequency in MHz) + 20 log₁₀(slant range in km). Add both directional gains to conducted transmit power and subtract free-space loss, extra path loss and each end's cable, polarization and system losses once.</p>
+      <p>Margin = received power − receiver sensitivity. Spare = margin − required margin. Both directions need at least 0 dB spare, matching frequencies and an unobstructed path within the horizon.</p>
+      <h3>Example at 100 km</h3>
+      <p>Assume a clear path at 136.975 MHz. Free-space loss is about 115.2 dB. With 2 dBi aircraft gain, 1 dBi ground gain, 1 dB cable loss at each end and no other losses, the net loss is 114.2 dB.</p>
+      <ul>
+        <li><strong>Ground station → Aircraft.</strong> A 44 dBm station delivers −70.2 dBm to the aircraft. At −100 dBm sensitivity the margin is 29.8 dB.</li>
+        <li><strong>Aircraft → Ground station.</strong> A 30 dBm aircraft delivers −84.2 dBm to the station. At −90 dBm sensitivity the margin is 5.8 dB.</li>
+      </ul>
+      <p>With a 5 dB requirement at both ends, the aircraft-to-ground path has only 0.8 dB spare. ACDT marks the link marginal because one direction has less than 3 dB spare. Another 1 dB of loss would make it unavailable.</p>
+      <h2>Predict and export</h2>
+      <p>Choose <strong>Analyze Route</strong> in the toolbar. ACDT checks filtered stations at interval midpoints, targeting one sample per 30 seconds up to 1,200 samples. Select a sample to seek. Short gaps may fall between samples.</p>
+      <p>Use <strong>RF log &amp; export</strong> for a snapshot or start <strong>Record RF</strong> before replay. Export the recording or the route prediction as JSON. Each frame contains a millisecond timestamp, aircraft pose and evaluated links. Check the truncated flag. If the 32 million character limit is reached, narrow the filter and repeat. Export before changing filters, flight, network or RF settings, which clear the logs.</p>
+      <p>These estimates exclude terrain, interference, congestion, protocol establishment, access authorization and ground network outages. RF feasibility alone cannot establish operational service.</p></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>

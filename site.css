@@ -34,6 +34,9 @@ nav a:hover, nav [aria-current] { color: var(--accent); text-decoration: underli
   background: radial-gradient(ellipse at 50% 85%, #1d344a, #152130 40%, #111a26 72%);
 }
 .hero-copy { position: relative; z-index: 1; max-width: 80rem; margin-inline: auto; padding-inline: var(--gutter); }
+.vdl-path { display: flex; align-items: center; justify-content: space-evenly; gap: .4rem; margin: 1rem 0; padding: 1rem .4rem; border-block: 1px solid var(--border); text-align: center; }
+.vdl-path span { color: var(--accent); white-space: nowrap; }
+.hero-copy .lede { margin: 1rem auto 0; text-wrap: balance; }
 .hero h1 { font-size: clamp(2.1rem, 4.8vw, 4.25rem); font-weight: 650; letter-spacing: -.045em; }
 .hero .actions { justify-content: center; margin-top: 1rem; padding: 0 var(--gutter) clamp(1.75rem, 4vw, 3rem); }
 h1, h2, h3 { line-height: 1.12; margin: 0; }

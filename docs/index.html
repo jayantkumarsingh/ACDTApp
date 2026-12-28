@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Getting started | ACDT Docs</title>
-  <meta name="description" content="Run your first satellite visibility simulation in ACDT.">
+  <meta name="description" content="Choose a network and check a link at one location or along a recorded flight.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://acdt.app/docs/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACDT">
   <meta property="og:url" content="https://acdt.app/docs/">
   <meta property="og:title" content="Getting started | ACDT Docs">
-  <meta property="og:description" content="Run your first satellite visibility simulation in ACDT.">
+  <meta property="og:description" content="Choose a network and check a link at one location or along a recorded flight.">
   <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -19,13 +19,13 @@
   <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Getting started | ACDT Docs">
-  <meta name="twitter:description" content="Run your first satellite visibility simulation in ACDT.">
+  <meta name="twitter:description" content="Choose a network and check a link at one location or along a recorded flight.">
   <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
   <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=0ae420c53db2">
+  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
     <nav class="docs-topics" aria-label="Documentation topics">
       <div class="docs-topic-group">
         <p>Using the simulator</p>
-        <ul><li><a href="/docs/" aria-current="page">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+        <ul><li><a href="/docs/" aria-current="page">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/vdl-mode-2/">VDL Mode 2</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
       </div><div class="docs-topic-group">
         <p>Reference</p>
         <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
@@ -56,14 +56,23 @@
     <article class="reading" id="docs-content" tabindex="-1">
     <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
     <h1>Getting started</h1>
-    <p class="lede">Run your first satellite visibility simulation in ACDT.</p>
-      <h2>Run a simulation</h2>
+    <p class="lede">Choose a network and check a link at one location or along a recorded flight.</p>
+      <h2>Choose a network</h2>
+      <p>Open the <a href="/#launch-simulator">Connectivity Simulator from the homepage</a>. In the top bar, choose Iridium LEO or Inmarsat GEO for a satellite link. For ground links, follow the <a href="/docs/vdl-mode-2/">VDL Mode 2 guide</a>. Each network has independent radio settings.</p>
+      <h2>Set up your aircraft</h2>
+      <p>The first successful satellite or station load opens <strong>Aircraft &amp; Antenna</strong>. Choose <strong>Use defaults</strong> to go straight to the map. You can reopen the guide from the toolbar.</p>
       <ol>
-        <li>Open the homepage and select <strong>Launch Simulator</strong>.</li>
-        <li>In <strong>Settings</strong>, select a satellite network and choose <strong>Load satellites</strong>.</li>
+        <li><strong>Aircraft.</strong> Select fixed-wing or helicopter and choose a model. All networks share this aircraft. Changing it clears custom mount positions.</li>
+        <li><strong>Antenna.</strong> Choose a preset or place the antenna on the 3D model. Check its pointing and optionally import a measured pattern.</li>
+        <li><strong>RF parameters.</strong> Review gain, losses and receiver settings. Changes apply immediately. Choose <strong>Done</strong> to enable aircraft simulation.</li>
+      </ol>
+      <p>Each network keeps its own installation during this session. After switching, use the antenna setup prompt to configure the new network. The Antenna tab also provides direct access to the controls.</p>
+      <h2>Check satellite visibility</h2>
+      <ol>
+        <li>In the top bar, select a satellite network and choose <strong>Load satellites</strong>.</li>
         <li>Use <strong>Pick on map</strong> or <strong>Use my location</strong> to set the observer position. For a recorded route, choose <strong>Load KML</strong>.</li>
         <li>Set the <strong>Minimum elevation</strong> and open <strong>Overview</strong> to review the sky view and forecast.</li>
-        <li>For an aircraft installation, enable <strong>Aircraft simulation</strong> and open <strong>Aircraft and Antenna Setup</strong> under <strong>Antenna parameters</strong>.</li>
+        <li>For an aircraft installation, enable <strong>Aircraft simulation</strong> and open <strong>Aircraft and Antenna Setup</strong> under <strong>Antenna</strong>.</li>
       </ol>
       <h2>Browser requirements</h2>
       <p>Enable JavaScript. The 3D preview requires WebGL 2. Online map tiles and orbital data require an internet connection.</p></article>
