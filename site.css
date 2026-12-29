@@ -122,6 +122,15 @@ h1 { font-size: clamp(2.6rem, 5.7vw, 5.5rem); letter-spacing: -.055em; text-wrap
 }
 footer { border-top: 1px solid var(--border); }
 .feedback-form { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.feedback-form[hidden] { display: none; }
+#feedback-confirmation {
+  margin-block: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid var(--accent);
+}
+#feedback-confirmation:focus { outline: none; }
+#feedback-confirmation h3 { margin-block: 0 0.5rem; }
+#feedback-confirmation p { margin-block: 0.5rem 0; }
 .feedback-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .feedback-form label { display: block; font-weight: 600; }
 .feedback-form label span, .feedback-form p { color: var(--muted); font-size: .875rem; font-weight: 400; }

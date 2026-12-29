@@ -25,7 +25,7 @@
   
   <meta name="theme-color" content="#111a26">
   <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
-  <link rel="stylesheet" href="/site.css?v=5484888bb7e0">
+  <link rel="stylesheet" href="/site.css?v=6fdd21585be3">
   <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
@@ -59,17 +59,31 @@
       <p>Orbital elements come from <a href="https://celestrak.org/">CelesTrak</a>. The simulator uses Leaflet and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> tiles.</p>
       <section aria-labelledby="feedback-heading">
         <h2 id="feedback-heading">Feedback</h2>
-        <p>Have feedback, ideas, or questions about ACDT? I’d love to hear from you. Use the form or email <a href="mailto:feedback@acdt.app?subject=ACDT%20feedback">feedback@acdt.app</a>.</p>
-        <form class="feedback-form" action="https://formsubmit.co/feedback@acdt.app" method="post" aria-labelledby="feedback-heading" aria-describedby="feedback-note">
-          <input type="hidden" name="_subject" value="Feedback from the ACDT website">
+        
+        <div id="feedback-confirmation" hidden tabindex="-1">
+          <h3>Thank you for your feedback</h3>
+          <p>Your message was submitted successfully.</p>
+          <p><a href="/about/#feedback-heading">Send more feedback</a> or <a href="/">return to the homepage</a>.</p>
+        </div>
+        <p id="feedback-intro">Have feedback, ideas, or questions about ACDT? I’d love to hear from you. Use the form or email <a href="mailto:feedback@acdt.app?subject=ACDT%20feedback">feedback@acdt.app</a>.</p>
+        <form class="feedback-form" action="https://webmailserver-282654083113.northamerica-northeast1.run.app/feedback" method="post" aria-labelledby="feedback-heading" aria-describedby="feedback-note">
           <div class="feedback-fields">
             <label>Name <span>(optional)</span><input name="name" autocomplete="name" maxlength="100"></label>
             <label>Email <span>(optional)</span><input type="email" name="email" autocomplete="email" maxlength="254"></label>
           </div>
           <label>Feedback <textarea name="message" rows="5" maxlength="4000" required></textarea></label>
-          <p id="feedback-note">Include your email if you’d like a reply. Submissions are processed by <a href="https://formsubmit.co/">FormSubmit</a>.</p>
+          <p id="feedback-note">Include your email if you’d like a reply. If the form returns an error, email <a href="mailto:feedback@acdt.app?subject=ACDT%20feedback">feedback@acdt.app</a> directly.</p>
           <button type="submit" class="button">Submit feedback</button>
         </form>
+        <script>
+          if (new URLSearchParams(location.search).get('feedback') === 'sent') {
+            const confirmation = document.getElementById('feedback-confirmation');
+            confirmation.hidden = false;
+            document.getElementById('feedback-intro').hidden = true;
+            document.querySelector('.feedback-form').hidden = true;
+            confirmation.focus();
+          }
+        </script>
       </section></article></main>
   <footer>
     <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
