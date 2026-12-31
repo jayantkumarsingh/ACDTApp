@@ -73,17 +73,56 @@
           </div>
           <label>Feedback <textarea name="message" rows="5" maxlength="4000" required></textarea></label>
           <p id="feedback-note">Include your email if you’d like a reply. If the form returns an error, email <a href="mailto:feedback@acdt.app?subject=ACDT%20feedback">feedback@acdt.app</a> directly.</p>
-          <button type="submit" class="button">Submit feedback</button>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHKfcRyzS14y1HcY"
+            data-action="feedback" data-theme="auto" data-size="flexible"
+            data-response-field-name="cf-turnstile-response" data-callback="onFeedbackVerified"
+            data-expired-callback="onFeedbackExpired" data-error-callback="onFeedbackVerificationError"
+            data-timeout-callback="onFeedbackExpired"></div>
+          <div id="feedback-verification-status" role="status">Complete verification to submit feedback.</div>
+          <button type="submit" class="button" disabled>Submit feedback</button>
         </form>
         <script>
+          const feedbackForm = document.querySelector('.feedback-form');
+          const feedbackSubmit = feedbackForm.querySelector('button[type="submit"]');
+          const verificationStatus = document.getElementById('feedback-verification-status');
+          let feedbackToken = '';
+
+          function updateFeedbackVerification(token, message) {
+            feedbackToken = token;
+            feedbackSubmit.disabled = !token;
+            verificationStatus.textContent = message;
+            verificationStatus.hidden = !message;
+          }
+
+          function onFeedbackVerified(token) {
+            updateFeedbackVerification(token, '');
+          }
+
+          function onFeedbackExpired() {
+            updateFeedbackVerification('', 'Verification expired. Complete the new challenge to submit feedback.');
+          }
+
+          function onFeedbackVerificationError() {
+            updateFeedbackVerification('', 'Verification is unavailable. Try the challenge again or use the email link above.');
+          }
+
+          feedbackForm.addEventListener('submit', event => {
+            const response = feedbackForm.elements.namedItem('cf-turnstile-response');
+            if (!feedbackToken || response?.value !== feedbackToken) {
+              event.preventDefault();
+            }
+          });
+
           if (new URLSearchParams(location.search).get('feedback') === 'sent') {
             const confirmation = document.getElementById('feedback-confirmation');
             confirmation.hidden = false;
             document.getElementById('feedback-intro').hidden = true;
-            document.querySelector('.feedback-form').hidden = true;
+            feedbackForm.hidden = true;
             confirmation.focus();
           }
         </script>
+        <script async src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          onerror="onFeedbackVerificationError()"></script>
       </section></article></main>
   <footer>
     <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
