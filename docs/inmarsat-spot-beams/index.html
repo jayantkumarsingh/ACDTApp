@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synthetic Inmarsat spot beams | ACDT Docs</title>
+  <meta name="description" content="Configure synthetic regional and narrow Inmarsat GEO beams, inspect RF margins, and interpret KML handovers.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://acdt.app/docs/inmarsat-spot-beams/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACDT">
+  <meta property="og:url" content="https://acdt.app/docs/inmarsat-spot-beams/">
+  <meta property="og:title" content="Synthetic Inmarsat spot beams | ACDT Docs">
+  <meta property="og:description" content="Configure synthetic regional and narrow Inmarsat GEO beams, inspect RF margins, and interpret KML handovers.">
+  <meta property="og:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Synthetic Inmarsat spot beams | ACDT Docs">
+  <meta name="twitter:description" content="Configure synthetic regional and narrow Inmarsat GEO beams, inspect RF margins, and interpret KML handovers.">
+  <meta name="twitter:image" content="https://acdt.app/assets/acdt-social-preview.jpg">
+  <meta name="twitter:image:alt" content="ACDT logo and Aircraft Connectivity Digital Twin title beside an aircraft linked to two satellites over Earth.">
+  
+  <meta name="theme-color" content="#111a26">
+  <link rel="icon" type="image/png" href="/assets/icon/favicon.png?v=acdt1">
+  <link rel="stylesheet" href="/site.css?v=6fdd21585be3">
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#docs-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-logo" href="/" aria-label="ACDT homepage">
+        <img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT">
+      </a>
+      <nav aria-label="Main navigation"><a href="/features/">Features</a>
+        <a href="/docs/" aria-current="location">Docs</a>
+        <a href="/about/">About</a></nav>
+    </div>
+  </header>
+  <main id="main"><div class="docs-layout">
+    <nav class="docs-topics" aria-label="Documentation topics">
+      <div class="docs-topic-group">
+        <p>Using the simulator</p>
+        <ul><li><a href="/docs/">Getting started</a></li><li><a href="/docs/satellite-visibility/">Satellites and visibility</a></li><li><a href="/docs/inmarsat-spot-beams/" aria-current="page">Synthetic Inmarsat spot beams</a></li><li><a href="/docs/vdl-mode-2/">VDL Mode 2</a></li><li><a href="/docs/aircraft-and-antenna/">Aircraft and antenna setup</a></li><li><a href="/docs/helicopters/">Helicopters</a></li><li><a href="/docs/antenna-gain/">Antenna gain and link margin</a></li><li><a href="/docs/kml-replay/">KML flight replay</a></li><li><a href="/docs/compare-routes/">Compare routes</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Reference</p>
+        <ul><li><a href="/docs/mathematical-model/">Mathematical model</a></li><li><a href="/docs/data-sources/">Data sources and references</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul>
+      </div><div class="docs-topic-group">
+        <p>Release history</p>
+        <ul><li><a href="/docs/change-log/">Change log</a></li></ul>
+      </div>
+    </nav>
+    <article class="reading" id="docs-content" tabindex="-1">
+    <p class="docs-path"><a href="/docs/">Docs</a> <span aria-hidden="true">/</span> Using the simulator</p>
+    <h1>Synthetic Inmarsat spot beams</h1>
+    <p class="lede">Configure synthetic regional and narrow Inmarsat GEO beams, inspect RF margins, and interpret KML handovers.</p>
+      <h2>Enable the simulation</h2>
+      <ol>
+        <li>Choose <strong>Inmarsat GEO</strong> and load satellites. Set an observer position and enable aircraft simulation, or load a timestamped KML track.</li>
+        <li>Under <strong>Settings → Communication network</strong>, enable <strong>Synthetic Spot Beams</strong>. For <strong>Single satellite</strong>, inspect a satellite on the map and choose <strong>Pin inspected GEO spacecraft</strong>. In <strong>Multiple satellites</strong>, select individual spacecraft or use all loaded spacecraft.</li>
+        <li>Enable <strong>Synthetic regional access and traffic policy</strong> to model regional access and narrow-beam traffic. With the policy off, the simulator selects eligible narrow beams by RF margin.</li>
+      </ol>
+      <h2>Configure regional and narrow beams</h2>
+      <ul>
+        <li><strong>Global coverage</strong> represents broadcast and discovery. It carries no modeled user traffic.</li>
+        <li><strong>Regional beams</strong> provide modeled initial access and can carry fallback traffic when the RF link qualifies. Set a beam count, nominal overlap, downlink and uplink half-power widths, peak EIRP, and receive gain. The optional I-4-inspired 19-beam preset demonstrates the layout.</li>
+        <li><strong>Narrow beams</strong> can carry traffic after access. Configure beam spacing, the beam-count limit, and the downlink and uplink widths. The satellite RF settings supply peak narrow-beam EIRP and receive gain. Use the Satellite inspector to deactivate individual narrow beams and explore availability scenarios.</li>
+      </ul>
+      <h2>Read the map and RF margin</h2>
+      <p>Under <strong>Settings → Display</strong>, toggle the global boundary, regional beams, narrow beams, and RF contours. Regional outlines are dashed, narrow outlines are solid, and the serving beam is green. Select a beam to inspect its type, ID, and modeled margin.</p>
+      <p>Nominal boundaries show the generated layout. The −3 dB contour shows where downlink gain falls to half power. Link eligibility depends on elevation, aircraft blockage and antenna gain, beam availability, and the RF margin. When aircraft transmit is enabled, the weaker direction determines the margin. A beam can qualify beyond its half-power contour.</p>
+      <h2>Analyze a KML flight</h2>
+      <p>Choose <strong>Analyze Route</strong> to calculate the serving beam along the track. The event log records beam changes, spacecraft transitions, coverage losses, and reacquisition. Select an event to seek to its timestamp. Playback follows the same timeline when you seek backward.</p>
+      <p>With narrow-beam preference enabled, the model favors a suitable local narrow beam after access. A spacecraft change uses the destination regional beam’s own margin and applies hysteresis and dwell while the current link remains viable. In Multiple satellites mode, the synthetic transition interruption defaults to 10 seconds and can be changed. The route summary and event log use the same timing boundaries. Short gaps can fall between samples.</p>
+      <p>Beam layouts, activation settings, and handover behavior are synthetic engineering estimates. See the <a href="/docs/data-sources/#synthetic-inmarsat">model references and assumptions</a> and <a href="/docs/kml-replay/">KML replay guide</a>.</p></article>
+  </div></main>
+  <footer>
+    <a class="brand brand-logo" href="/" aria-label="ACDT homepage"><img src="/assets/acdt-logo.png" width="360" height="91" alt="ACDT"></a>
+    <a href="/#launch-simulator">Simulator on the homepage</a>
+  </footer>
+  
+</body>
+</html>
